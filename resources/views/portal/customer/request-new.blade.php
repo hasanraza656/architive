@@ -4,7 +4,7 @@
 
 @section('content')
     @php
-        $icons = ['visualization' => 'eye', 'bim' => 'box', 'cad' => 'file-text', 'outsourcing' => 'users', 'unsure' => 'message'];
+        $icons = \App\Mail\ContactEnquiry::SERVICE_ICONS;
         $sel = old('service', $selService);
     @endphp
     <a class="crumb" href="{{ route('customer.dashboard') }}"><x-icon name="arrow-left" /> My orders</a>

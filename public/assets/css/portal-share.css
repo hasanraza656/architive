@@ -1,0 +1,25 @@
+/* "Share invoice" dialog on the admin order page (partials: portal/admin/orders/_share-dialog) */
+dialog.pmodal--share { width: min(640px, calc(100vw - 1.5rem)); max-height: calc(100vh - 2rem); overflow: auto; }
+.share__state { color: var(--ink-2); font-size: .92rem; }
+.share__main { display: grid; gap: .9rem; }
+.share__label { font: 600 .74rem/1 var(--f-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.share__label small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.share__msg { width: 100%; min-height: 11rem; resize: vertical; font-size: .92rem; line-height: 1.5; white-space: pre-wrap; }
+.share__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .55rem; }
+.share__btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .55rem .9rem; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--ink); font: 600 .82rem/1.2 inherit; text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+.share__btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+.share__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share__btn svg { width: 18px; height: 18px; flex: none; }
+.share__btn--primary { background: #FFD60A; border-color: #FFD60A; color: #141414; }
+.share__btn--wa { background: #25D366; border-color: #25D366; color: #06240f; }
+.share__btn[hidden] { display: none; }
+.share__btn.is-busy { opacity: .6; pointer-events: none; }
+.share__links { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.share__links li { display: grid; gap: .1rem; padding: .55rem .8rem; border-radius: 10px; background: var(--surface-2, rgba(127,127,127,.08)); min-width: 0; }
+.share__links b { font: 600 .7rem/1 var(--f-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.share__links span { font-size: .78rem; word-break: break-all; color: var(--ink-2); }
+.share__note { display: flex; gap: .5rem; align-items: flex-start; font-size: .78rem; color: var(--ink-2); }
+.share__note svg { width: 15px; height: 15px; flex: none; margin-top: .15rem; }
+.share__toast { padding: .6rem .9rem; border-radius: 10px; background: #141414; color: #fff; font-size: .85rem; }
+.share__toast[hidden] { display: none; }
+@media (max-width: 520px) { .share__actions { grid-template-columns: 1fr 1fr; } }

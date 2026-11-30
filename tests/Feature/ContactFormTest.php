@@ -47,7 +47,7 @@ class ContactFormTest extends TestCase
         Mail::assertSent(ContactEnquiry::class, function (ContactEnquiry $m) {
             return $m->hasTo('admin@example.com')
                 && $m->hasReplyTo('visitor@example.com')
-                && str_contains($m->envelope()->subject, 'CAD drafting')
+                && str_contains($m->envelope()->subject, 'CAD Drafting')
                 && $m->enquiry['name'] === 'Test User'
                 && ! array_key_exists('g-recaptcha-response', $m->enquiry);
         });

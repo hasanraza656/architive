@@ -16,6 +16,23 @@ if (! function_exists('pu')) {
     }
 }
 
+if (! function_exists('tracking_mode')) {
+    /** 'direct' (GA4 / Ads / Meta loaded by the site) or 'gtm' (only the Tag Manager container). A tester can override it for their own browser. */
+    function tracking_mode(): string
+    {
+        $mode = config('services.gtm.mode') === 'gtm' ? 'gtm' : 'direct';
+        if (config('services.gtm.allow_override')) {
+            $q = request()->query('tracking');
+            $o = in_array($q, ['gtm', 'direct'], true) ? $q : ($q === 'reset' ? null : request()->cookie('arc_tracking'));
+            if (in_array($o, ['gtm', 'direct'], true)) {
+                $mode = $o;
+            }
+        }
+
+        return $mode;
+    }
+}
+
 if (! function_exists('hl')) {
     /** Escape text and turn [[...]] into a highlighted <mark> (case-study text the client still has to check). */
     function hl(?string $text): \Illuminate\Support\HtmlString

@@ -5,7 +5,7 @@
     $captchaKey = config('services.recaptcha.site_key');
     $selService  = old('service', request('service'));
     $selAudience = old('audience', request('audience'));
-    $services = ['visualization' => ['Visualization', 'eye'], 'bim' => ['BIM and Revit', 'box'], 'cad' => ['CAD drafting', 'file-text'], 'outsourcing' => ['Ongoing production support', 'users'], 'unsure' => ['Not sure yet', 'message']];
+    $services = \App\Mail\ContactEnquiry::serviceOptions();
     $audiences = ['firm' => 'Architecture firm', 'interior' => 'Interior design studio', 'developer' => 'Developer / contractor', 'homeowner' => 'Homeowner'];
 @endphp
 
@@ -45,6 +45,8 @@
                     <form action="{{ route('contact.send') }}" method="post" enctype="multipart/form-data" novalidate data-contact-form @if(session('sent')) hidden @endif>
                         @csrf
                         <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                        <input type="hidden" name="form_type" value="contact">
+                        <input type="hidden" name="form_id" value="contact_page_form">
                         <h2 class="display-h display-h--sm">Start your project</h2>
                         <p class="mono-note mt-0">Free consultation and free start. No commitment until you approve the scope.</p>
 

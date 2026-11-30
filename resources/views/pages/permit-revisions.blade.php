@@ -19,7 +19,7 @@
         <div class="pr-progress" id="pr-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="pr-stepname" id="pr-stepname" aria-live="polite"></div>
 
-        <form id="pr-form" class="pr-card" action="{{ route('permit-revisions.send') }}" method="post" enctype="multipart/form-data" novalidate>
+        <form id="pr-form" class="pr-card" data-attribution action="{{ route('permit-revisions.send') }}" method="post" enctype="multipart/form-data" novalidate>
             @csrf
             <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 

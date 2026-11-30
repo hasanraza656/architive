@@ -6,18 +6,24 @@ namespace App\Support;
 final class Attribution
 {
     /** Keeps only the known campaign fields (first + latest touch), so a stored lead never holds anything else. */
-    public static function clean(?string $json): ?array
+    /** Advertising identifiers: kept only when the visitor allowed ad measurement ($withAdIds). utm_*, landing page and referrer are basic campaign attribution and are always kept. */
+    public const AD_IDS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'oppref'];
+
+    public static function clean(?string $json, bool $withAdIds = true): ?array
     {
         $raw = json_decode((string) $json, true);
         if (! is_array($raw)) {
             return null;
         }
-        $keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'oppref', 'landing', 'referrer', 'at'];
+        $keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid', 'oppref', 'landing', 'referrer', 'at'];
         $out = [];
         foreach (['first', 'last'] as $k) {
             if (is_array($raw[$k] ?? null)) {
                 $t = [];
                 foreach ($keys as $key) {
+                    if (! $withAdIds && in_array($key, self::AD_IDS, true)) {
+                        continue;
+                    }
                     if (isset($raw[$k][$key]) && is_scalar($raw[$k][$key]) && trim((string) $raw[$k][$key]) !== '') {
                         $t[$key] = \Illuminate\Support\Str::limit(trim((string) $raw[$k][$key]), 200, '');
                     }

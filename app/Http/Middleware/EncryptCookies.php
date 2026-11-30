@@ -14,5 +14,8 @@ class EncryptCookies extends Middleware
     protected $except = [
         '__oppref',   // OpenAI ads pixel cookies are plain text set by the pixel; the server reads them for server-side events
         '__obref',
+        '_fbp',       // Meta pixel cookies (plain text, set by the pixel): the server sends them with its own Lead / Contact events
+        '_fbc',
+        'arc_tracking', // tester override for the GTM / direct switch (config/services.php gtm)
     ];
 }

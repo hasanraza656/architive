@@ -14,12 +14,27 @@ use Illuminate\Mail\Mailables\Envelope;
 class ContactEnquiry extends Mailable
 {
     public const SERVICES = [
-        'visualization' => 'Architectural visualization',
-        'bim'           => 'BIM and Revit',
-        'cad'           => 'CAD drafting',
-        'outsourcing'   => 'Ongoing production support',
-        'unsure'        => 'Not sure yet',
+        'cad'           => 'CAD Drafting',
+        'bim'           => 'BIM & Revit',
+        'scan-bim'      => 'Scan-to-BIM',
+        'visualization' => 'Architectural Visualization',
+        'outsourcing'   => 'Ongoing Production Support',
+        'unsure'        => 'Not Sure / Other',
     ];
+
+    /** Icon for each service in the forms (x-icon names). */
+    public const SERVICE_ICONS = ['cad' => 'file-text', 'bim' => 'box', 'scan-bim' => 'scan', 'visualization' => 'eye', 'outsourcing' => 'users', 'unsure' => 'message'];
+
+    /** [label, icon] per service, for the option cards in every form. */
+    public static function serviceOptions(): array
+    {
+        $o = [];
+        foreach (self::SERVICES as $k => $label) {
+            $o[$k] = [$label, self::SERVICE_ICONS[$k] ?? 'message'];
+        }
+
+        return $o;
+    }
 
     /** Services that only exist as their own page/wizard (not offered in the general forms). */
     public const EXTRA_SERVICES = [

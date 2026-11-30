@@ -1,13 +1,23 @@
-/* Where did this visitor come from? Keeps the first and the latest campaign touch (utm_* tags, Google Ads click ids,
-   landing page, referrer) in localStorage for 90 days and adds them to every enquiry form as a hidden "attribution"
-   field, so each lead e-mail says which ad, campaign and keyword brought it. Nothing is sent anywhere else. */
+/* Where did this visitor come from? Keeps the first and the latest campaign touch (utm_* tags, landing page, referrer and, when the visitor
+   allows ad measurement, the ad click ids gclid / gbraid / wbraid / fbclid / oppref) in localStorage for 90 days and adds them to every enquiry
+   form as hidden fields, so each lead says which ad, campaign and keyword brought it. Nothing is sent anywhere else.
+   - Basic campaign attribution (utm_*, landing page, referrer) is always kept.
+   - Advertising identifiers are kept ONLY while ad measurement is allowed (window.architiveAdsConsent, partials/tracking-core). If the visitor
+     declines later they are wiped; if they accept later on the landing page they are picked up from the address (window.architiveAttrRefresh,
+     called by consent.js). The server drops them again when the form says ads_consent=0.
+   Hidden form fields added here: attribution (JSON), ads_consent (1/0), is_test (1 for testers who opened a page with ?arc_test=1). */
 (function () {
-  var KEY = 'architive-src', TTL = 90 * 864e5, KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'oppref'];
+  var KEY = 'architive-src', TTL = 90 * 864e5;
+  var BASIC = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var IDS = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'oppref'];
+  function adsOk() { return typeof window.architiveAdsConsent === 'function' ? !!window.architiveAdsConsent() : false; }
   function read() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && Date.now() - s.t < TTL ? s : null; } catch (e) { return null; } }
   function write(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function strip(t) { if (t) { IDS.forEach(function (k) { delete t[k]; }); } }
 
-  var q = new URLSearchParams(location.search), touch = {}, tagged = false;
-  KEYS.forEach(function (k) { var v = q.get(k); if (v) { touch[k] = v.slice(0, 150); tagged = true; } });
+  var q = new URLSearchParams(location.search), touch = {}, tagged = false, ok = adsOk();
+  BASIC.concat(ok ? IDS : []).forEach(function (k) { var v = q.get(k); if (v) { touch[k] = v.slice(0, 150); tagged = true; } });
+  if (!ok) { IDS.forEach(function (k) { if (q.get(k)) { tagged = true; } }); }   // an ad click still counts as a tagged visit, just without its id
   var ref = document.referrer && document.referrer.indexOf(location.origin) !== 0 ? document.referrer.slice(0, 200) : '';
   touch.landing = location.pathname;
   if (ref) { touch.referrer = ref; }
@@ -17,16 +27,18 @@
   if (!s) { s = { first: touch, last: tagged ? touch : null, t: Date.now() }; write(s); }
   else if (tagged || ref) { s.last = touch; s.t = Date.now(); write(s); }   // a new campaign click or outside visit refreshes the 90 days
 
-  function attach() {
+  // Consent changed (consent.js): wipe the ids on decline, pick them up from the current address on accept.
+  window.architiveAttrRefresh = function () {
     var cur = read(); if (!cur) { return; }
-    var val = JSON.stringify({ first: cur.first, last: cur.last });
-    document.querySelectorAll('form[data-contact-form]').forEach(function (f) {
-      var i = f.querySelector('input[name="attribution"]');
-      if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = 'attribution'; f.appendChild(i); }
-      i.defaultValue = i.value = val;   // defaultValue survives form.reset() after a successful send
+    if (!adsOk()) { strip(cur.first); strip(cur.last); write(cur); attach(); return; }
+    var changed = false, qq = new URLSearchParams(location.search);
+    IDS.forEach(function (k) {
+      var v = qq.get(k); if (!v) { return; }
+      [cur.last, cur.first].forEach(function (t) { if (t && t.landing === location.pathname && !t[k]) { t[k] = v.slice(0, 150); changed = true; } });
     });
-    consentField();
-  }
+    if (changed) { write(cur); }
+    attach();
+  };
 
   // Campaign tags for contact-click events (WhatsApp / phone / email): latest tagged touch, else the first one.
   window.architiveAttr = function () {
@@ -36,15 +48,20 @@
     return out;
   };
 
-  // Tells the server whether ad measurement is allowed for this visitor (cookie choice), so server-side ad events respect it.
-  function consentField() {
-    var ok = typeof window.architiveAdsConsent === 'function' && window.architiveAdsConsent() ? '1' : '0';
-    document.querySelectorAll('form[data-contact-form]').forEach(function (f) {
-      var i = f.querySelector('input[name="ads_consent"]');
-      if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = 'ads_consent'; f.appendChild(i); }
-      i.defaultValue = i.value = ok;
+  function field(f, name, val) {
+    var i = f.querySelector('input[name="' + name + '"]');
+    if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = name; f.appendChild(i); }
+    i.defaultValue = i.value = val;   // defaultValue survives form.reset() after a successful send
+  }
+  function testFlag() { try { return localStorage.getItem('architive-test') === '1' ? '1' : '0'; } catch (e) { return '0'; } }
+  function attach() {
+    var cur = read(), val = cur ? JSON.stringify({ first: cur.first, last: cur.last }) : '', ads = adsOk() ? '1' : '0', test = testFlag();
+    document.querySelectorAll('form[data-contact-form], form[data-attribution]').forEach(function (f) {
+      if (val) { field(f, 'attribution', val); }
+      field(f, 'ads_consent', ads);
+      field(f, 'is_test', test);
     });
   }
-  document.addEventListener('submit', consentField, true);   // refreshed at the moment of sending
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', attach); } else { attach(); }
+  document.addEventListener('submit', attach, true);   // refreshed at the moment of sending (consent may have changed since the page loaded)
 })();

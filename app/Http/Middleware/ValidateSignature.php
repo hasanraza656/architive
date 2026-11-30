@@ -12,11 +12,13 @@ class ValidateSignature extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        // 'fbclid',
-        // 'utm_campaign',
-        // 'utm_content',
-        // 'utm_medium',
-        // 'utm_source',
-        // 'utm_term',
+        // Messaging apps and social networks sometimes add their own tags to a shared link; they must not break a signed payment link.
+        'fbclid',
+        'gclid',
+        'utm_campaign',
+        'utm_content',
+        'utm_medium',
+        'utm_source',
+        'utm_term',
     ];
 }

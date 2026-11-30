@@ -48,6 +48,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('orders/create', [Admin\OrderController::class, 'create'])->middleware('can:orders.create')->name('orders.create');
         Route::post('orders', [Admin\OrderController::class, 'store'])->middleware('can:orders.create')->name('orders.store');
         Route::get('orders/{order}', [Admin\OrderController::class, 'show'])->name('orders.show');
+        Route::get('orders/{order}/share', [Admin\OrderShareController::class, 'show'])->name('orders.share');                                    // invoice links + message for the Share dialog
+        Route::post('orders/{order}/share-log', [Admin\OrderShareController::class, 'log'])->middleware('throttle:60,1')->name('orders.share.log');
         Route::get('orders/{order}/edit', [Admin\OrderController::class, 'edit'])->middleware('can:orders.edit')->name('orders.edit');
         Route::put('orders/{order}', [Admin\OrderController::class, 'update'])->middleware('can:orders.edit')->name('orders.update');
         Route::delete('orders/{order}', [Admin\OrderController::class, 'destroy'])->middleware('can:orders.delete')->name('orders.destroy');
@@ -206,6 +208,14 @@ Route::middleware('auth')->prefix('portal')->name('portal.')->group(function () 
     Route::get('cards/projects/{project}', [Portal\CardController::class, 'project'])->name('cards.project');
     Route::get('files/{file}', [Portal\FileController::class, 'show'])->name('files.show');
     Route::get('orders/{order}/invoice', [Portal\InvoiceController::class, 'show'])->name('orders.invoice');
+});
+
+/* ----------------------------------------------------------------- Public payment links (signed: an admin shares them from the invoice tab) */
+
+Route::prefix('pay')->name('pay.')->group(function () {
+    Route::get('{order}', [Portal\PayLinkController::class, 'go'])->middleware(['signed', 'throttle:30,1'])->name('link');            // opens Stripe Checkout, no sign-in needed
+    Route::get('{order}/invoice', [Portal\PayLinkController::class, 'pdf'])->middleware(['signed', 'throttle:30,1'])->name('pdf');      // invoice PDF in the browser
+    Route::get('{order}/thanks', [Portal\PayLinkController::class, 'thanks'])->middleware('throttle:30,1')->name('thanks');            // Stripe sends the customer back here (needs the order's own session id)
 });
 
 /* ----------------------------------------------------------------- Stripe webhook (signature-verified, CSRF-exempt) */

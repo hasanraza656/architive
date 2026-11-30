@@ -28,8 +28,11 @@ class StripeCheckout
         return new StripeClient($secret);
     }
 
-    /** Creates a Checkout Session for the order and returns the Stripe-hosted URL. */
-    public function createSession(Order $order): string
+    /**
+     * Creates a Checkout Session for the order and returns the Stripe-hosted URL.
+     * $successUrl / $cancelUrl are only given by the public payment link (a customer who is not signed in); the portal's own Pay button uses the defaults.
+     */
+    public function createSession(Order $order, ?string $successUrl = null, ?string $cancelUrl = null): string
     {
         $order->loadMissing('customer');
 
@@ -54,8 +57,8 @@ class StripeCheckout
                 'metadata' => ['order_id' => (string) $order->id, 'order_number' => $order->number],
                 'receipt_email' => $order->customer->email,
             ],
-            'success_url' => route('customer.orders.paid', $order) . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('customer.orders.show', $order) . '?canceled=1',
+            'success_url' => $successUrl ?: route('customer.orders.paid', $order) . '?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => $cancelUrl ?: route('customer.orders.show', $order) . '?canceled=1',
         ]);
 
         $order->update(['stripe_session_id' => $session->id]);

@@ -34,7 +34,7 @@ class ContactController extends Controller
             'email'    => ['required', 'email:rfc', 'max:160'],
             'company'  => ['nullable', 'string', 'max:160'],
             'audience' => ['nullable', 'in:firm,interior,developer,homeowner'],
-            'service'  => ['nullable', 'in:visualization,bim,cad,outsourcing,unsure'],
+            'service'  => ['nullable', \Illuminate\Validation\Rule::in(array_keys(\App\Mail\ContactEnquiry::SERVICES))],
             'deadline' => ['nullable', 'date'],
             'links'    => ['nullable', 'string', 'max:1000'],
             'topic'    => ['nullable', 'string', 'max:160'],
@@ -43,6 +43,12 @@ class ContactController extends Controller
             'consent'  => ['accepted'],
             'attribution' => ['nullable', 'string', 'max:3000'],   // set by attribution.js: first and latest campaign touch
             'lp'       => ['nullable', 'string', 'max:60'],         // ad landing page the form was on
+            'form_type' => ['nullable', 'in:quote,free_trial,contact'],
+            'form_id'  => ['nullable', 'string', 'max:60'],
+            'phone'    => ['nullable', 'string', 'max:60'],
+            'country'  => ['nullable', 'string', 'max:80'],
+            'ads_consent' => ['nullable', 'in:0,1'],      // set by attribution.js: did the visitor allow ad measurement?
+            'is_test'  => ['nullable', 'in:0,1'],         // set by attribution.js for testers (?arc_test=1)
             'files'    => ['nullable', 'array', 'max:5'],
             'files.*'  => ['file', 'max:10240', function ($attr, $file, $fail) use ($u) {
                 if (in_array(strtolower($file->getClientOriginalExtension()), $u['blocked_extensions'], true)) {
@@ -62,8 +68,11 @@ class ContactController extends Controller
             'files.*.uploaded'              => 'A file could not be uploaded. It may be too large (limit 10 MB each).',
         ]);
 
-        $source = $this->source($data['attribution'] ?? null);
-        $enquiry = collect($data)->except(['consent', 'g-recaptcha-response', 'files', 'attribution', 'lp'])->all();
+        // Advertising identifiers (gclid, fbclid, ...) are kept only when the visitor allowed ad measurement; utm_* tags are basic attribution
+        $adsConsent = ($data['ads_consent'] ?? '0') === '1';
+        $attr = \App\Support\Attribution::clean($data['attribution'] ?? null, $adsConsent);
+        $source = $this->source($attr ? json_encode($attr) : null);
+        $enquiry = collect($data)->except(['consent', 'g-recaptcha-response', 'files', 'attribution', 'lp', 'form_type', 'form_id', 'ads_consent', 'is_test'])->all();
         Log::info('Contact enquiry received', $enquiry + ['source' => $source]);
 
         $meta = ['ip' => $request->ip(), 'page' => url()->previous() ?: pu('contact', [], [], true), 'at' => now()->format('j M Y, H:i T'), 'source' => $source];
@@ -76,9 +85,7 @@ class ContactController extends Controller
             report($e);   // never block the enquiry: fall back to the plain e-mail below
         }
 
-        if ($order) {
-            $this->afterLead($request, $order, $data['attribution'] ?? null);
-        }
+        $lead = $order ? $this->afterLead($request, $order, $data, $attr, $adsConsent) : null;
 
         // admin notification (with the portal link when a request was created)
         if ($order) {
@@ -95,37 +102,41 @@ class ContactController extends Controller
             return $this->fail($request);
         }
 
-        return $this->respond($request, $order);
+        return $this->respond($request, $order, $lead);
     }
 
     /**
-     * Keeps the campaign with the lead (which ad / campaign / click reference brought it) and sends the server-side OpenAI lead_created
-     * (same id as the pixel's, so OpenAI counts it once). Neither can ever stop or delay the enquiry.
+     * After the request is stored: save the campaign with it, create the lead record (one per request number), queue the Google Sheets copy and the
+     * server-side ad events (same event ids as the browser = counted once; only with ad consent; never for test records).
+     * None of this can stop or delay the enquiry: problems are logged only.
      */
-    private function afterLead(Request $request, $order, ?string $attributionJson): void
+    private function afterLead(Request $request, $order, array $data, ?array $attr, bool $adsConsent): ?\App\Models\Lead
     {
         try {
-            $clean = \App\Support\Attribution::clean($attributionJson);
-            if ($clean && \Illuminate\Support\Facades\Schema::hasColumn('orders', 'attribution')) {
-                $order->forceFill(['attribution' => $clean])->save();
+            if ($attr && \Illuminate\Support\Facades\Schema::hasColumn('orders', 'attribution')) {
+                $order->forceFill(['attribution' => $attr])->save();
+            }
+            if (! \Illuminate\Support\Facades\Schema::hasTable('leads')) {
+                return null;   // database update not applied yet: the request itself is already safe
+            }
+            $leads = app(\App\Services\Leads\LeadService::class);
+            $formType = $data['form_type'] ?? (! empty($data['lp']) ? 'free_trial' : 'contact');
+            $lead = $leads->capture($order, $data, $request, $formType, $attr, $adsConsent,
+                \App\Services\Leads\LeadService::looksLikeTest($request, $data['email'] ?? null), $data['form_id'] ?? null);
+            if ($lead) {
+                $leads->sendAdEvents($request, $order, $lead);
+                $leads->syncSoon($lead);
             }
 
-            if ($request->input('ads_consent') === '1') {
-                app(\App\Services\Ads\OpenAiEvents::class)->lead($order, [
-                    'consent' => true,
-                    'oppref' => \App\Support\Attribution::oppref($clean) ?: (string) $request->cookie('__oppref'),
-                    'obref' => (string) $request->cookie('__obref'),
-                    'ip' => $request->ip(),
-                    'user_agent' => mb_substr((string) $request->userAgent(), 0, 300),
-                    'source_url' => url()->previous() ?: pu('contact', [], [], true),
-                ]);
-            }
+            return $lead;
         } catch (\Throwable $e) {
             report($e);
+
+            return null;
         }
     }
 
-    private function respond(Request $request, $order = null)
+    private function respond(Request $request, $order = null, ?\App\Models\Lead $lead = null)
     {
         $message = $order
             ? 'Thank you! Your request ' . $order->number . ' is in. We will review it and reply with a practical next step, usually within one business day.'
@@ -135,6 +146,7 @@ class ContactController extends Controller
             return response()->json(['ok' => true, 'message' => $message] + ($order ? [
                 'request' => $order->number,
                 'portal_url' => route('customer.login', ['email' => $order->customer->email]),
+                'lead' => $lead ? \App\Services\Leads\LeadService::clientInfo($lead) : null,   // for the browser's dataLayer event (no personal data)
             ] : []));
         }
 

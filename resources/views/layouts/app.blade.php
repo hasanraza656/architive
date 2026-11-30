@@ -64,12 +64,15 @@
     <link rel="stylesheet" href="{{ asset_v('assets/css/consent.css') }}">
 
     @include('partials.schema')
+    @include('partials.tracking-core')
     @include('partials.analytics')
+    @include('partials.gtm')
     @include('partials.meta-pixel')
     @include('partials.openai-pixel')
     @stack('head')
 </head>
 <body class="page-{{ str_replace('.', '-', Route::currentRouteName() ?? 'error') }}{{ ($overlay ?? false) ? ' has-overlay' : '' }}">
+    @include('partials.gtm-noscript')
     <a class="skip-link" href="#main">Skip to main content</a>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     {{-- The page loading screen was removed on purpose: pages open straight away. (To bring it back, restore the .curtain block and the loader code in app.js.) --}}

@@ -9,6 +9,8 @@
         <input type="hidden" name="service" value="{{ $service }}">
         <input type="hidden" name="topic" value="{{ $topic }} (free trial)">
         <input type="hidden" name="lp" value="{{ $slug }}">
+        <input type="hidden" name="form_type" value="free_trial">
+        <input type="hidden" name="form_id" value="{{ str_replace('-', '_', $slug) }}_trial_form">
 
         <p class="lp-form__badge"><x-icon name="sparkles" /> Free 3-day trial</p>
         <h2 class="display-h display-h--sm">{{ $formTitle ?? 'Start your free trial' }}</h2>

@@ -67,7 +67,7 @@ class AdsReadyTest extends TestCase
         $html = $this->page('/lp/3d-rendering/')->getContent();
 
         $this->assertStringContainsString("gtag('config', 'AW-123'", $html);
-        $this->assertStringContainsString('lead:"Lead1"', str_replace(' ', '', $html));
+        $this->assertStringContainsString('"lead":"Lead1"', str_replace(' ', '', $html));
         $this->assertStringContainsString("ad_storage: 'granted'", $html);          // outside the GDPR region list
         $this->assertStringContainsString("'contact_click'", $html);
 
@@ -88,7 +88,7 @@ class AdsReadyTest extends TestCase
         $this->post('/contact/send', [
             'name' => 'Pat Buyer', 'email' => 'pat@example.com', 'service' => 'visualization', 'topic' => '3D Floor Plan (free trial)',
             'message' => 'Four apartment plans from the attached PDFs please.', 'consent' => '1', 'lp' => '3d-floor-plans',
-            'attribution' => $attribution, 'g-recaptcha-response' => 'ok',
+            'attribution' => $attribution, 'ads_consent' => '1', 'g-recaptcha-response' => 'ok',
         ])->assertRedirect('/thank-you/?ref=ARC-1001');
 
         Mail::assertSent(ContactEnquiry::class, function (ContactEnquiry $m) {

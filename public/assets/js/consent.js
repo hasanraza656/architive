@@ -39,6 +39,7 @@
     }
     if (typeof window.fbq === 'function') { window.fbq('consent', analytics ? 'grant' : 'revoke'); }
     if (typeof window.oaiq === 'function') { window.oaiq('consent', !!analytics); }
+    if (typeof window.architiveAttrRefresh === 'function') { window.architiveAttrRefresh(); }   // wipe stored ad click ids on decline, pick them up on accept
   }
   function show() { box.hidden = false; }
   function hide() { box.hidden = true; }

@@ -214,10 +214,11 @@
               $s.find('[data-success-next]').prop('hidden', false);
               $s.find('[data-success-portal]').attr('href', o.data.portal_url).prop('hidden', false);
             }
-            if (window.architiveTrack) {
-              var em = $.trim($f.find('[name="email"]').val() || '');
-              if (em && window.gtag) { gtag('set', 'user_data', { email: em }); }   // Ads enhanced conversions: Google hashes it before sending
-              window.architiveTrack('generate_lead', { form_name: $f.data('formName') || 'enquiry', lead_source: 'website' });
+            // One successful inquiry = one lead event for every platform (data layer + GA4 / Google Ads / Meta in direct mode). The request number is the
+            // unique id; the server already stored the lead. Form type and service come from the server's answer, so they are the real values.
+            if (window.architiveLead) {   // no request number only if the database step failed and the enquiry went by e-mail: still one lead, with a one-off id
+              var li = o.data.lead || {};
+              window.architiveLead({ id: o.data.request || ('web-' + Date.now().toString(36)), form_type: li.form_type || $f.find('[name="form_type"]').val() || 'contact', service_type: li.service_type, form_id: li.form_id || $f.data('formName') || 'enquiry', record_type: li.record_type, email: $.trim($f.find('[name="email"]').val() || '') });
             }
             var thanks = $f.data('thanks');   // ad landing pages continue to the thank-you page
             if (thanks) {

@@ -51,7 +51,10 @@
             @if ($canBilling)<div class="tabpane" data-pane="invoice">
                 @include('portal.shared.invoice')
                 <p class="no-print" style="margin-top:.9rem;display:flex;justify-content:flex-end;gap:.5rem;flex-wrap:wrap">
-                    <a class="pbtn pbtn--primary pbtn--sm" href="{{ route('portal.orders.invoice', $order) }}"><x-icon name="download" /> Download PDF</a>
+                    @if ($isAdmin && \App\Services\Orders\InvoiceShare::canShare($order))
+                        <button class="pbtn pbtn--primary pbtn--sm" type="button" data-share-open><x-icon name="send" /> Share</button>
+                    @endif
+                    <a class="pbtn {{ ($isAdmin && \App\Services\Orders\InvoiceShare::canShare($order)) ? 'pbtn--ghost' : 'pbtn--primary' }} pbtn--sm" href="{{ route('portal.orders.invoice', $order) }}"><x-icon name="download" /> Download PDF</a>
                     <button class="pbtn pbtn--ghost pbtn--sm" type="button" onclick="window.print()"><x-icon name="receipt" /> Print</button>
                 </p>
             </div>@endif

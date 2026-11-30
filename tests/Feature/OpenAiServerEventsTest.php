@@ -26,7 +26,7 @@ class OpenAiServerEventsTest extends TestCase
     private function form(array $over = []): array
     {
         return array_merge([
-            'name' => 'Test User', 'email' => 'Visitor@Example.com', 'service' => 'cad', 'message' => 'Please quote twelve sheets of redlines.',
+            'name' => 'Test User', 'email' => 'Visitor@Studio-Mail.dev', 'service' => 'cad', 'message' => 'Please quote twelve sheets of redlines.',
             'consent' => '1', 'lp' => 'cad-drafting', 'g-recaptcha-response' => 'tok', 'ads_consent' => '1',
             'attribution' => json_encode(['first' => ['utm_source' => 'chatgpt', 'utm_medium' => 'paid', 'utm_campaign' => 'cad_support_us', 'utm_content' => 'ad_77', 'oppref' => 'opp_ABC123', 'junk' => 'x']]),
         ], $over);
@@ -59,7 +59,7 @@ class OpenAiServerEventsTest extends TestCase
         $this->assertSame('lead_' . $order->number, $e['id']);             // same id as the browser pixel: OpenAI keeps one
         $this->assertSame('lead_created', $e['type']);
         $this->assertSame('opp_ABC123', $e['oppref']);
-        $this->assertSame(hash('sha256', 'visitor@example.com'), $e['user']['emails_sha256'][0]);
+        $this->assertSame(hash('sha256', 'visitor@studio-mail.dev'), $e['user']['emails_sha256'][0]);
         $this->assertSame('https://architive.net/lp/cad-drafting/', $e['source_url']);   // no query string
         $this->assertIsInt($e['timestamp_ms']);
 
@@ -91,8 +91,8 @@ class OpenAiServerEventsTest extends TestCase
         Http::fake(['bzr.openai.com/*' => Http::response(['ok' => true])]);
         $body = ['id' => 'wa_abcd1234xyz', 'at' => (int) (microtime(true) * 1000), 'path' => '/lp/cad-drafting/', 'oppref' => 'opp_ABC123'];
 
-        $this->postJson('/ads/whatsapp', $body)->assertNoContent();
-        $this->postJson('/ads/whatsapp', $body)->assertNoContent();                 // same tap again
+        $this->withCredentials()->withUnencryptedCookie('__oppref', 'opp_ABC123')->postJson('/ads/whatsapp', $body)->assertNoContent();
+        $this->withCredentials()->withUnencryptedCookie('__oppref', 'opp_ABC123')->postJson('/ads/whatsapp', $body)->assertNoContent();                 // same tap again
         $this->postJson('/ads/whatsapp', ['id' => 'nonsense'] + $body)->assertNoContent();
 
         $this->assertCount(1, Http::recorded());
@@ -109,7 +109,7 @@ class OpenAiServerEventsTest extends TestCase
         $this->assertSame(1, substr_count($html, "oaiq('init'"));
         $this->assertStringNotContainsString('debug: true', $html);
         $this->assertStringContainsString("custom_event_name: 'whatsapp'", $html);
-        $this->assertStringContainsString('/ads/whatsapp', $html);
+        $this->assertStringContainsString('ads\/whatsapp', $html);
         $this->assertStringNotContainsString('secret-capi-key', $html);
     }
 }

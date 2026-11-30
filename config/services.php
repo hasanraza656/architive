@@ -66,7 +66,31 @@ return [
     // Meta (Facebook) Pixel. Public ID, not a secret. Empty = no pixel. Same on/off switch as analytics.
     'meta_pixel' => [
         'enabled' => env('META_PIXEL_ENABLED', env('APP_ENV', 'production') === 'production'),
-        'id'      => env('META_PIXEL_ID', '4612268002249962'),
+        'id'      => env('META_PIXEL_ID', '1407331684572495'),   // Architive | Website Pixel (replaced 4612268002249962 on 2026-11-28)
+    ],
+
+    // Meta Conversions API (server-side Lead / Contact with the same event ids as the browser pixel). Token = .env ONLY, never in code.
+    // META_TEST_EVENT_CODE (from Events Manager > Test events) marks events as tests while you check them; remove it for normal running.
+    'meta_capi' => [
+        'enabled'    => env('META_CAPI_ENABLED', true),
+        'token'      => env('META_CAPI_TOKEN'),
+        'test_code'  => env('META_TEST_EVENT_CODE'),
+        'version'    => env('META_GRAPH_VERSION', 'v23.0'),
+    ],
+
+    // Google Tag Manager. TRACKING_MODE=direct (today): the site loads GA4 / Google Ads / Meta itself. TRACKING_MODE=gtm: the site loads ONLY the GTM
+    // container for those tags (never both). OpenAI stays direct in both modes. allow_override lets a tester add ?tracking=gtm to see the GTM version
+    // in their own browser while everybody else keeps the current one (?tracking=reset undoes it).
+    'gtm' => [
+        'id'             => env('GTM_ID', 'GTM-TXS9HX9'),
+        'mode'           => env('TRACKING_MODE', 'direct'),
+        'allow_override' => env('TRACKING_ALLOW_OVERRIDE', true),
+    ],
+
+    // Google Sheets CRM (tab 06_Lead_Tracker) through a small Apps Script web app owned by the client. Both values live in .env only.
+    'lead_sheet' => [
+        'url'    => env('LEAD_SHEET_URL'),
+        'secret' => env('LEAD_SHEET_SECRET'),
     ],
 
     // Google Analytics 4 (public Measurement ID, not a secret). Off outside production unless GA4_ENABLED=true.
@@ -75,8 +99,8 @@ return [
         'ga4_id'  => env('GA4_MEASUREMENT_ID', 'G-36RQKB0CMB'),
         // Google Ads (public IDs, not secrets). Empty = no Ads tag. ads_id looks like AW-123456789; labels come from
         // Google Ads > Goals > Conversions > the conversion action > Tag setup ("send_to": "AW-123456789/AbC-dEfGh").
-        'ads_id'            => env('GOOGLE_ADS_ID'),
-        'ads_lead_label'    => env('GOOGLE_ADS_LEAD_LABEL'),     // form sent (primary conversion)
+        'ads_id'            => env('GOOGLE_ADS_ID', 'AW-11156317089'),
+        'ads_lead_label'    => env('GOOGLE_ADS_LEAD_LABEL', 'lCeWCKKdpbYdEKHH38cp'),     // form sent (primary conversion)
         'ads_contact_label' => env('GOOGLE_ADS_CONTACT_LABEL'),  // WhatsApp / phone / email tap (secondary)
     ],
 

@@ -6,6 +6,10 @@
     <a class="crumb" href="{{ route('admin.orders.index') }}"><x-icon name="arrow-left" /> All orders</a>
     @include('portal.shared.workspace', ['isAdmin' => true, 'canBilling' => $canBilling])
 
+    @if ($canBilling && \App\Services\Orders\InvoiceShare::canShare($order))
+        @include('portal.admin.orders._share-dialog')
+    @endif
+
     {{-- deliver work --}}
     <dialog class="pmodal" id="deliverDialog" aria-labelledby="deliverTitle">
         <form method="post" action="{{ route('admin.orders.deliver', $order) }}" enctype="multipart/form-data" data-loading>

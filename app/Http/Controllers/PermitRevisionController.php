@@ -112,7 +112,9 @@ class PermitRevisionController extends Controller
             'areas' => $data['areas'] ?? [], 'format' => $data['format'],
         ];
         $estimate = PermitEstimator::estimate($answers);                  // always worked out here: a number sent by the browser is never trusted
-        $source = Attribution::lines($data['attribution'] ?? null);
+        // ad click ids only when the visitor allowed ad measurement (the form sends ads_consent); utm_* tags are basic attribution
+        $attrClean = Attribution::clean($data['attribution'] ?? null, $request->input('ads_consent') === '1');
+        $source = Attribution::lines($attrClean ? json_encode($attrClean) : null);
 
         $enquiry = [
             'name' => $data['name'], 'email' => $data['email'], 'company' => $data['company'] ?? null, 'service' => 'permit-revisions',
@@ -138,12 +140,36 @@ class PermitRevisionController extends Controller
         $this->requests->notifyAdmin($order, ['nda' => $enquiry['nda']], $meta);
         $this->requests->notifyCustomer($order);
 
+        $this->recordLead($request, $order, $data);
+
         return response()->json([
             'ok' => true,
             'message' => 'Thank you! Your request ' . $order->number . ' is in. We will review your files and reply with a written quotation, usually within one working day.',
             'request' => $order->number,
             'portal_url' => route('customer.login', ['email' => $order->customer->email]),
         ]);
+    }
+
+    /**
+     * Lead record + Google Sheets copy for the CRM (same pipeline as the website forms). No ad-platform events: this wizard never sent a browser lead event,
+     * so a server copy would have nothing to match. Ad identifiers are kept only if the form said ads_consent=1. Never affects the enquiry.
+     */
+    private function recordLead(Request $request, $order, array $data): void
+    {
+        try {
+            if (! \Illuminate\Support\Facades\Schema::hasTable('leads')) {
+                return;
+            }
+            $consent = $request->input('ads_consent') === '1';
+            $leads = app(\App\Services\Leads\LeadService::class);
+            $lead = $leads->capture($order, ['country' => $data['country'] ?? null], $request, 'quote', Attribution::clean($data['attribution'] ?? null, $consent), $consent,
+                \App\Services\Leads\LeadService::looksLikeTest($request, $data['email'] ?? null), 'permit_revisions_wizard');
+            if ($lead) {
+                $leads->syncSoon($lead);
+            }
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 
     /** The readable summary the team sees (e-mail, portal request, first chat message). Built here from the validated answers only. */
