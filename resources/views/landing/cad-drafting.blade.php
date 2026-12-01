@@ -1,6 +1,6 @@
 @extends('layouts.landing', ['lp' => true, 'seo' => [
     'title'       => 'CAD Drafting Services for US Permit Sets | Free 3-Day Trial',
-    'description' => 'Permit and construction drawing sets drafted from your sketches, markups or PDFs, to your standards. Samples include ADU plans and sketch-to-CAD drawings. Try us free for 3 days.',
+    'description' => 'Permit and construction drawing sets drafted from your sketches, markups or PDFs, to your standards. Samples include ADU plans and sketch-to-CAD drawings. Free trial on one plan up to 1,000 sq ft.',
     'robots'      => 'noindex,follow',
 ]])
 {{-- Google Ads landing page: /lp/cad-drafting/. All text of this page is in this file. The shared sections (proof, free-trial steps, reviews, why-us, final call, sticky bar) live in layouts/landing.blade.php. --}}
@@ -12,7 +12,7 @@
     $placeholder = 'For example: redraw the attached marked-up PDF floor plan and elevations in AutoCAD using our title block, for a permit submission next week.';
     $image       = ['key' => 'cad/adu-both-after', 'alt' => 'Dimensioned AutoCAD plans of an ADU drafted by Architive from marked-up concept plans'];
     $faqs        = [
-        1 => ['q' => 'What does the free 3-day trial include?', 'a' => 'One real drafting task, worked on free for up to 3 working days, such as a floor plan and elevations from your markups. You see how closely we follow your standards before committing.'],
+        1 => ['q' => 'What does the free 3-day trial include?', 'a' => 'One real drafting task of up to 1,000 sq ft, worked on free for up to 3 working days, such as a floor plan and elevations from your markups. You see how closely we follow your standards before committing.'],
         2 => ['q' => 'Do you stamp or seal drawings?', 'a' => 'No. We prepare the drawings. Where local rules require drawings to be signed or sealed, your locally licensed professional reviews and stamps them.'],
         3 => ['q' => 'Will you use our templates and standards?', 'a' => 'Yes. Send your title block, layer standards and a recent example set, and we match them.'],
         4 => ['q' => 'Which software do you use?', 'a' => 'AutoCAD for 2D drafting and Revit for BIM work. We deliver DWG, PDF or RVT, whichever your team needs.'],
@@ -30,7 +30,7 @@ Drawing Sets Done <em>While You Sleep.</em>
 @endsection
 
 @section('lead')
-Floor plans, elevations, sections and details drafted from your sketches, markups or PDFs, to your templates and layer standards. Try us free on a real set first.
+Floor plans, elevations, sections and details drafted from your sketches, markups or PDFs, to your templates and layer standards. Try us free first on one real plan of up to 1,000 sq ft.
 @endsection
 
 @section('bullets')
