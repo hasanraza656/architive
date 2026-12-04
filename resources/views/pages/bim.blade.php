@@ -73,5 +73,44 @@
     </div>
 </section>
 
+{{-- DEPTH (SEO T483) --}}
+<section class="section" id="bim-detail" aria-labelledby="bim-detail-h">
+    <div class="wrap">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow" data-reveal>How BIM support works</p>
+                <h2 class="display-h mb-0" id="bim-detail-h" data-split>What You Send, <em>What You Get Back</em></h2>
+            </div>
+            <p class="lead-p mb-0" data-reveal style="max-width: 46ch">Architive builds architectural Revit models and documentation for studios that need extra capacity without changing how they work.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-6" data-reveal>
+                <h3>What you can send us</h3>
+                <p>Existing DWG drawings, PDFs, sketches, a surveyor-supplied point cloud, or an existing Revit model that needs cleanup or updating. Tell us your Revit version, project template, naming conventions and what the model will be used for.</p>
+                <h3>What we model</h3>
+                <ul>
+                    <li>Architectural Revit models from drawings or point clouds</li>
+                    <li>CAD to BIM conversion of existing plan sets</li>
+                    <li>Scan to BIM for existing conditions</li>
+                    <li>Plans, sections, elevations and schedules from the model</li>
+                    <li>Revit families built to your standards</li>
+                    <li>Cleanup and updates of an existing model</li>
+                </ul>
+            </div>
+            <div class="col-lg-6" data-reveal>
+                <h3>How a job runs</h3>
+                <ol>
+                    <li><strong>You send the source files and your standard.</strong> Template, naming rules and the level of detail you need.</li>
+                    <li><strong>We confirm scope in writing.</strong> Model content, level of detail and sheets are agreed first, with a written quote before paid work starts.</li>
+                    <li><strong>We model and check.</strong> Levels, grids, walls, openings and schedules are checked against the source.</li>
+                    <li><strong>You receive the Revit model and sheets.</strong> Ready for your team to continue or coordinate with other consultants.</li>
+                </ol>
+                <h3>Questions teams ask</h3>
+                <p><strong>Do you scan the building?</strong> No. We work from a point cloud your surveyor supplies. <strong>Can you start from CAD?</strong> Yes, see <a href="{{ pu('services.cad') }}">CAD drafting</a> for the drawing side. <strong>Can we start small?</strong> Send one real task through the <a href="{{ pu('contact', [], ['service' => 'bim']) }}">contact form</a> and we reply with scope and a written quote.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 @include('partials.cta-band', ['title' => 'Need Revit Capacity <em>That Fits Your Office?</em>', 'cta' => 'Start a project', 'ctaUrl' => pu('contact', [], ['service' => 'bim'])])
 @endsection
