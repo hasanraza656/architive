@@ -106,7 +106,7 @@
                     <li><strong>You receive the Revit model and sheets.</strong> Ready for your team to continue or coordinate with other consultants.</li>
                 </ol>
                 <h3>Questions teams ask</h3>
-                <p>See the dedicated <a href="{{ pu('services.scan-to-bim') }}">scan to BIM</a> page. <strong>Do you scan the building?</strong> No. We work from a point cloud your surveyor supplies. <strong>Can you start from CAD?</strong> Yes, see <a href="{{ pu('services.cad') }}">CAD drafting</a> for the drawing side. <strong>Can we start small?</strong> Send one real task through the <a href="{{ pu('contact', [], ['service' => 'bim']) }}">contact form</a> and we reply with scope and a written quote.</p>
+                <p>See the dedicated <a href="{{ pu('services.scan-to-bim') }}">scan to BIM</a> page. <strong>Do you scan the building?</strong> No. We work from a point cloud your surveyor supplies. <strong>Can you start from CAD?</strong> Yes, see <a href="{{ pu('services.cad') }}">CAD drafting</a>, <a href="{{ pu('services.pdf-to-cad') }}">PDF to CAD conversion</a> and <a href="{{ pu('services.floor-plan-drafting') }}">2D floor plan drafting</a> for the drawing side. <strong>Can we start small?</strong> Send one real task through the <a href="{{ pu('contact', [], ['service' => 'bim']) }}">contact form</a> and we reply with scope and a written quote.</p>
             </div>
         </div>
     </div>

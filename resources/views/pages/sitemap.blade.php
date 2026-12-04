@@ -31,6 +31,14 @@
                     <li><a href="{{ pu('services.outsource-visualization') }}">Outsource Architectural Visualization</a></li>
                     <li><a href="{{ pu('services.bim') }}">BIM and Revit, Scan to BIM</a></li>
                     <li><a href="{{ pu('services.cad') }}">CAD Drafting and Permit Support</a></li>
+                    <li><a href="{{ pu('services.pdf-to-cad') }}">PDF to CAD Conversion</a></li>
+                    <li><a href="{{ pu('services.floor-plan-drafting') }}">2D Floor Plan Drafting</a></li>
+                    <li><a href="{{ pu('services.scan-to-bim') }}">Scan to BIM</a></li>
+                    <li><a href="{{ pu('services.rayon') }}">Rayon CAD Drafting</a></li>
+                    <li><a href="{{ pu('services.exterior') }}">Exterior Rendering</a></li>
+                    <li><a href="{{ pu('services.interior') }}">Interior Rendering</a></li>
+                    <li><a href="{{ pu('services.floorplans') }}">3D Floor Plans</a></li>
+                    <li><a href="{{ pu('services.animation') }}">Animation and 360 Views</a></li>
                     <li><a href="{{ pu('permit-revisions') }}">Permit Revisions (estimate and enquiry)</a></li>
                 </ul>
             </div>

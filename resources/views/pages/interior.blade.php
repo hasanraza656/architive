@@ -62,7 +62,7 @@
         5 => ['q' => 'Can you show the same room with different finishes?', 'a' => 'Yes. Option studies show two or three finish or colour schemes from the same camera, which makes it easier for clients to decide.'],
         6 => ['q' => 'Do you render commercial interiors as well as homes?', 'a' => 'Yes. We render residential interiors and commercial spaces such as offices, retail, restaurants and hospitality suites.'],
     ],
-    'related' => 'Need the outside too? See our <a href="' . pu('services.exterior') . '">exterior rendering services</a>, <a href="' . pu('services.floorplans') . '">3D floor plans</a> and the full <a href="' . pu('services.visualization') . '">architectural visualization</a> service.',
+    'related' => 'Need the outside too? See our <a href="' . pu('services.exterior') . '">exterior rendering services</a>, <a href="' . pu('services.floorplans') . '">3D floor plans</a> and the full <a href="' . pu('services.visualization') . '">architectural visualization</a> service. Want to walk through the space? See <a href="' . pu('services.animation') . '">animation and 360 views</a>.',
     'ctaTitle' => 'Send Your Plans. <em>Get a Clear Interior Quote.</em>',
 ]])
 @endsection
