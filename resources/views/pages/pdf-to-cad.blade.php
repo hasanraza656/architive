@@ -1,0 +1,68 @@
+@extends('layouts.app')
+
+@section('content')
+@include('partials.service-detail', ['d' => [
+    'key' => 'p2c', 'name' => 'PDF to CAD Conversion Services', 'type' => 'PDF to CAD and DWG conversion',
+    'desc' => config('seo.pages')['services.pdf-to-cad']['description'],
+    'schemaItems' => ['PDF to editable DWG', 'Scanned plan and sketch to CAD', 'Layer, line weight and text cleanup', 'Scale calibration and dimension checks', 'Title block and sheet setup to your standard'],
+    'eyebrow' => 'PDF to CAD conversion',
+    'title' => 'Turn Flat PDFs Into <em>DWG Files You Can Edit.</em>',
+    'lead' => 'Send the PDF, scan or marked-up plan. We redraw it as a clean, scaled AutoCAD drawing on your layers, line weights and text styles, so your team can edit it instead of tracing it.',
+    'heroItems' => ['PDF and scan to DWG', 'Scaled and dimension-checked', 'Your layers and standards', 'Written quote before paid work'],
+    'image' => ['key' => 'cad/uk-survey-after', 'alt' => 'Scaled AutoCAD plan drawn from a hand-drawn survey'],
+    'cta' => 'Get a conversion quote', 'topic' => 'PDF to CAD', 'service' => 'cad',
+    'note' => 'We prepare drawings for review. Where local rules require signed or sealed drawings, your locally licensed professional signs them.',
+    'gallery' => null,
+    'cardsEyebrow' => 'What we convert', 'cardsTitle' => 'Any Plan You Cannot <em>Edit Today</em>',
+    'cardsLead' => 'The quality of the source decides how much work a conversion takes. We tell you what we see before we quote.',
+    'cards' => [
+        ['icon' => 'file-text', 'title' => 'PDFs exported from CAD', 'text' => 'These often keep real lines, so they convert fastest. We rebuild layers, text and dimensions to your standard.'],
+        ['icon' => 'upload', 'title' => 'Scanned and photographed plans', 'text' => 'Skewed or soft scans are calibrated against a dimension you trust, then redrawn line by line.'],
+        ['icon' => 'pencil-ruler', 'title' => 'Hand sketches and markups', 'text' => 'Marked-up plans and survey sketches turned into scaled, dimensioned drawings.'],
+        ['icon' => 'layers', 'title' => 'Old DWG files', 'text' => 'Messy layers, exploded blocks and stray geometry cleaned into a file your office can keep using.'],
+        ['icon' => 'grid', 'title' => 'Floor plans and elevations', 'text' => 'Plans, elevations and sections redrawn with consistent line weights and clear annotation.'],
+        ['icon' => 'external', 'title' => 'Hand-off to other tools', 'text' => 'Clean DWG that can move on to Revit or Rayon when you need a model or a shared drawing.'],
+    ],
+    'forTitle' => 'For Teams With a Stack <em>of Old Drawings</em>',
+    'forItems' => [
+        ['Architects and designers', 'who inherited PDFs from a client, agent or previous consultant.'],
+        ['Builders and contractors', 'who need editable plans for takeoffs, shop drawings or site changes.'],
+        ['Property teams', 'with archives of scanned plans that no one can edit.'],
+        ['Studios with a deadline', 'that would rather spend designer hours on design than on tracing.'],
+    ],
+    'sendTitle' => 'What to <em>Send</em>',
+    'send' => [
+        'The PDFs, scans or photos, as high resolution as you have',
+        'One dimension you trust on each plan, such as a room size or door width',
+        'Your title block, layer names and text style, or an example sheet',
+        'Anything that is out of date or should be left out',
+        'The format you need back: DWG, PDF, or both',
+        'Your deadline and who reviews',
+    ],
+    'sendNote' => 'Not sure the file is good enough? Send it anyway. We say what is readable and what needs a better scan.',
+    'stepsTitle' => 'Send, Quote, <em>Convert, Check</em>',
+    'stepsLead' => 'Every conversion follows the same checks, so the DWG matches the original.',
+    'steps' => [
+        ['n' => '01', 'icon' => 'upload', 'title' => 'Share the files', 'text' => 'You send the drawings and your standard. We review them and list anything unclear.'],
+        ['n' => '02', 'icon' => 'file-text', 'title' => 'Written quote', 'text' => 'Scope, sheets, file format and delivery date are confirmed in writing before any paid work starts.'],
+        ['n' => '03', 'icon' => 'pencil-ruler', 'title' => 'Convert and calibrate', 'text' => 'Scale is set from a known dimension, then walls, openings, text and dimensions are redrawn.'],
+        ['n' => '04', 'icon' => 'settings', 'title' => 'Check against the source', 'text' => 'We overlay the DWG on the original and fix any differences.'],
+        ['n' => '05', 'icon' => 'download', 'title' => 'Hand over', 'text' => 'You receive editable DWG and PDF files. One round of changes is included.'],
+    ],
+    'priceTitle' => 'What Decides <em>the Price</em>',
+    'price' => [
+        'Conversion is quoted per drawing or per batch. The biggest factors are the quality of the source (a CAD-made PDF is quicker than a blurry scan), the amount of detail on each sheet, and how much text and dimensioning has to be rebuilt.',
+        'Send one real drawing first. You get one written quote listing scope, revision round and delivery date. New to us? Ask about the <a href="' . pu('free-trial') . '">free trial</a>: one real plan of up to 1,000 sq ft.',
+    ],
+    'faqs' => [
+        1 => ['q' => 'Can you convert a PDF to an editable DWG?', 'a' => 'Yes. We redraw the PDF as a clean, scaled DWG with proper layers, text and dimensions, rather than handing you a traced image.'],
+        2 => ['q' => 'Is it automatic or redrawn by hand?', 'a' => 'We redraw and check by hand. Automatic tracing leaves broken lines and wrong scale, so we use it only as a starting aid, never as the delivered file.'],
+        3 => ['q' => 'What if my PDF is a scan or a photo?', 'a' => 'We calibrate the scale against a dimension you trust and redraw the plan. A flat, high-contrast scan gives the best result; if the page is unreadable we tell you before quoting.'],
+        4 => ['q' => 'Can you follow our layers and drawing standards?', 'a' => 'Yes. Send your template, layer list or an example sheet and we match title block, layers, line weights and text styles.'],
+        5 => ['q' => 'Do you stamp or seal the converted drawings?', 'a' => 'No. We prepare the drawings for review. Your locally licensed professional signs and seals where the law requires it.'],
+        6 => ['q' => 'How do I get a quote?', 'a' => 'Send one drawing through the contact form. We reply with a written scope and quote before any paid work starts.'],
+    ],
+    'related' => 'Need the full range? See our <a href="' . pu('services.cad') . '">CAD drafting services</a>, <a href="' . pu('services.floor-plan-drafting') . '">2D floor plan drafting</a>, or read the <a href="' . pu('blog.show', ['slug' => 'pdf-to-dwg-conversion-guide']) . '">PDF to DWG conversion guide</a>.',
+    'ctaTitle' => 'Send One Drawing. <em>Get a Written Quote.</em>',
+]])
+@endsection

@@ -1,0 +1,68 @@
+@extends('layouts.app')
+
+@section('content')
+@include('partials.service-detail', ['d' => [
+    'key' => 'stb', 'name' => 'Scan to BIM Services', 'type' => 'Scan to BIM and Revit existing-conditions modeling',
+    'desc' => config('seo.pages')['services.scan-to-bim']['description'],
+    'schemaItems' => ['Revit models from surveyor-supplied point clouds', 'Existing-conditions architectural models', 'Plans, sections and elevations from the model', 'Model cleanup against the point cloud', 'Revit model set up to your template'],
+    'eyebrow' => 'Scan to BIM',
+    'title' => 'From Point Cloud <em>to Revit Model.</em>',
+    'lead' => 'Your surveyor scans the building. We turn the registered point cloud into an architectural Revit model of the existing conditions, built to your template, level of detail and naming conventions.',
+    'heroItems' => ['Point cloud to Revit', 'Existing-conditions models', 'Plans and sections from the model', 'Your template and standards'],
+    'image' => ['key' => 'cover/drv-3d', 'alt' => 'Revit 3D model built from a point cloud survey'],
+    'cta' => 'Get a scan to BIM quote', 'topic' => 'Scan to BIM', 'service' => 'bim',
+    'note' => 'We do not carry out the scan. We work from a registered point cloud supplied by your surveyor.',
+    'gallery' => null,
+    'cardsEyebrow' => 'What we model', 'cardsTitle' => 'An Accurate Model <em>of What Exists</em>',
+    'cardsLead' => 'The point cloud shows what is there. The model organizes it into elements your team can design and document with.',
+    'cards' => [
+        ['icon' => 'box', 'title' => 'Architectural shell', 'text' => 'Walls, floors, roofs, ceilings, openings and stairs modeled from the point cloud.'],
+        ['icon' => 'layers', 'title' => 'Levels, grids and structure lines', 'text' => 'Levels and grids set from the scan so every view lines up.'],
+        ['icon' => 'grid', 'title' => 'Doors, windows and key elements', 'text' => 'Openings and main architectural elements placed and labelled to the agreed level of detail.'],
+        ['icon' => 'file-text', 'title' => 'Plans, sections, elevations', 'text' => 'Documentation views produced from the model, to your sheet standard.'],
+        ['icon' => 'pencil-ruler', 'title' => 'CAD to BIM as a companion', 'text' => 'Already have drawings? We can reconcile them with the scan. See CAD drafting.'],
+        ['icon' => 'settings', 'title' => 'Model cleanup', 'text' => 'Existing models tidied against the point cloud and your standards. See BIM and Revit.'],
+    ],
+    'forTitle' => 'For Teams Working on <em>Existing Buildings</em>',
+    'forItems' => [
+        ['Architects on renovation and refurbishment', 'who need an accurate base model before design starts.'],
+        ['Design-build and project teams', 'who need existing conditions documented for coordination.'],
+        ['Property owners and managers', 'who need an as-built model of a building they run.'],
+        ['Studios short on Revit capacity', 'who can send the point cloud and keep designing.'],
+    ],
+    'sendTitle' => 'What to <em>Send</em>',
+    'send' => [
+        'The registered point cloud from your surveyor, and its format',
+        'Your Revit version and project template, if you have one',
+        'The level of detail you need and what the model will be used for',
+        'Existing drawings, if any, for reference',
+        'Naming conventions, worksets and sheet standards',
+        'Your deadline and who reviews',
+    ],
+    'sendNote' => 'Not sure what level of detail you need? Tell us what the model is for and we suggest one before quoting.',
+    'stepsTitle' => 'Scan In, <em>Model Out</em>',
+    'stepsLead' => 'Scope and level of detail are agreed first, so the model fits its purpose.',
+    'steps' => [
+        ['n' => '01', 'icon' => 'upload', 'title' => 'Share the point cloud', 'text' => 'We review the scan and your standards and list anything missing.'],
+        ['n' => '02', 'icon' => 'file-text', 'title' => 'Written quote', 'text' => 'Model content, level of detail, sheets and delivery date are confirmed in writing before paid work starts.'],
+        ['n' => '03', 'icon' => 'box', 'title' => 'Model', 'text' => 'Levels, grids and elements are built from the point cloud in Revit.'],
+        ['n' => '04', 'icon' => 'settings', 'title' => 'Check against the scan', 'text' => 'The model is compared with the point cloud and corrected.'],
+        ['n' => '05', 'icon' => 'download', 'title' => 'Hand over', 'text' => 'You receive the Revit model and agreed sheets, with one round of changes included.'],
+    ],
+    'priceTitle' => 'What Decides <em>the Price</em>',
+    'price' => [
+        'Scan to BIM is quoted per building or per floor. The main factors are the size and complexity of the building, the level of detail, the quality of the point cloud and the number of sheets.',
+        'Send a sample area and the point cloud details first. You get one written quote before any paid work starts. See the <a href="' . pu('blog.show', ['slug' => 'scan-to-bim-explained']) . '">scan to BIM explainer</a> for how the process works.',
+    ],
+    'faqs' => [
+        1 => ['q' => 'What is scan to BIM?', 'a' => 'Scan to BIM turns a laser scan of an existing building into a Revit model. The scan shows what is there; the model organizes it into walls, floors, openings and other elements.'],
+        2 => ['q' => 'Do you carry out the scan?', 'a' => 'No. Your surveyor supplies a registered point cloud and we model from it.'],
+        3 => ['q' => 'Which software do you model in?', 'a' => 'Revit. Tell us your version and template and we build to them.'],
+        4 => ['q' => 'What level of detail can you model?', 'a' => 'It depends on the purpose and the point cloud quality. We agree the level of detail in writing before we start.'],
+        5 => ['q' => 'Can you also produce plans and sections?', 'a' => 'Yes. Plans, sections, elevations and schedules are produced from the model to your sheet standard.'],
+        6 => ['q' => 'How do I get a quote?', 'a' => 'Send the point cloud details and a sample area through the contact form. We reply with a written scope and quote before any paid work starts.'],
+    ],
+    'related' => 'See also <a href="' . pu('services.bim') . '">BIM and Revit services</a>, <a href="' . pu('services.cad') . '">CAD drafting</a> and <a href="' . pu('blog.show', ['slug' => 'cad-drafting-vs-bim']) . '">CAD drafting vs BIM</a>.',
+    'ctaTitle' => 'Send the Point Cloud. <em>Get a Model.</em>',
+]])
+@endsection

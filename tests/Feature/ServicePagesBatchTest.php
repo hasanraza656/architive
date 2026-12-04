@@ -20,6 +20,9 @@ class ServicePagesBatchTest extends TestCase
         return [
             'interior' => ['/interior-rendering-services/', '3D Interior Rendering Services | Architive', 'How much do interior rendering services cost?', 'Primary bedroom'],
             'floorplans' => ['/3d-floor-plan-rendering-services/', '3D Floor Plan Rendering Services | Architive', 'Can you convert a 2D floor plan into a 3D floor plan?', '3D floor plan, top view'],
+            'pdf-to-cad' => ['/pdf-to-cad-conversion-services/', 'PDF to CAD Conversion Services | Architive', 'Can you convert a PDF to an editable DWG?', null],
+            'floor-plan-drafting' => ['/2d-floor-plan-drafting-services/', '2D Floor Plan Drafting Services | Architive', 'Can you draft a floor plan from a hand sketch?', null],
+            'scan-to-bim' => ['/scan-to-bim-services/', 'Scan to BIM Services | Architive', 'What is scan to BIM?', null],
             'rayon' => ['/rayon-cad-drafting-services/', 'Rayon CAD Drafting Services for Interior Designers | Architive', 'What is Rayon?', null],
         ];
     }

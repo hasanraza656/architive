@@ -64,7 +64,7 @@ class SeoController extends Controller
     {
         $map = [
             'services.index' => 'services', 'services.visualization' => 'visualization', 'services.exterior' => 'exterior', 'services.interior' => 'interior', 'services.floorplans' => 'floorplans', 'services.outsource-visualization' => 'outsource-visualization', 'services.animation' => 'animation', 'services.rayon' => 'rayon', 'services.bim' => 'bim',
-            'services.cad' => 'cad', 'services.outsourcing' => 'outsourcing', 'collaborations.index' => 'collaborations',
+            'services.cad' => 'cad', 'services.pdf-to-cad' => 'pdf-to-cad', 'services.floor-plan-drafting' => 'floor-plan-drafting', 'services.scan-to-bim' => 'scan-to-bim', 'services.outsourcing' => 'outsourcing', 'collaborations.index' => 'collaborations',
             'sitemap.html' => 'sitemap',
         ];
         $view = $map[$name] ?? $name;
