@@ -167,7 +167,7 @@
         <p class="eyebrow eyebrow--center" data-reveal>Questions</p>
         <h2 class="display-h text-center mb-5" id="ext-faq" data-split>Exterior Rendering <em>Questions</em></h2>
         @include('partials.faq-list', ['items' => $faqs, 'uid' => 'extfaq'])
-        <p class="note-line text-center mt-4">Need interiors or 3D floor plans too? See our <a href="{{ pu('services.visualization') }}">architectural visualization services</a>.</p>
+        <p class="note-line text-center mt-4">Need interiors or 3D floor plans too? See our <a href="{{ pu('services.visualization') }}">architectural visualization services</a>, or <a href="{{ pu('services.animation') }}">animation and 360 views</a> to walk clients through the design.</p>
     </div>
 </section>
 

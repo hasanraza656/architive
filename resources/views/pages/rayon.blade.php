@@ -62,7 +62,7 @@
         5 => ['q' => 'Can our consultants who use AutoCAD still get DWG files?', 'a' => 'Yes. We export DWG files from Rayon for consultants and contractors and check that layers and text come across cleanly.'],
         6 => ['q' => 'Are you a Rayon partner?', 'a' => 'No. Architive is an independent drafting and visualization studio. Our team works in Rayon for clients, but we are not affiliated with or endorsed by Rayon SAS.'],
     ],
-    'related' => 'Working in AutoCAD too? See our <a href="' . pu('services.cad') . '">CAD drafting services</a>, or turn your Rayon layouts into <a href="' . pu('services.floorplans') . '">3D floor plans</a>.',
+    'related' => 'Working in AutoCAD too? See our <a href="' . pu('services.cad') . '">CAD drafting services</a>, <a href="' . pu('services.pdf-to-cad') . '">PDF to CAD conversion</a>, <a href="' . pu('services.floor-plan-drafting') . '">2D floor plan drafting</a>, or turn your Rayon layouts into <a href="' . pu('services.floorplans') . '">3D floor plans</a>.',
     'ctaTitle' => 'Send One Project. <em>See It in Rayon.</em>',
 ]])
 @endsection
