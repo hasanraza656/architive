@@ -94,6 +94,24 @@ return [
             'image'       => 'assets/img/og/cad-permit.jpg',
             'sitemap'     => [0.9, 'monthly'],
         ],
+        'services.pdf-to-cad' => [
+            'title'       => 'PDF to CAD Conversion Services | Architive',
+            'description' => 'Convert PDFs, scans and sketches into clean, scaled DWG files on your layers and standards. Send one drawing and get a written quote first.',
+            'image'       => 'assets/img/og/cad-permit.jpg',
+            'sitemap'     => [0.8, 'monthly'],
+        ],
+        'services.floor-plan-drafting' => [
+            'title'       => '2D Floor Plan Drafting Services | Architive',
+            'description' => '2D floor plan drafting from sketches, PDFs and survey notes: scaled, dimensioned AutoCAD plans with room labels and area schedules. Written quote first.',
+            'image'       => 'assets/img/og/cad-plan-pen.jpg',
+            'sitemap'     => [0.8, 'monthly'],
+        ],
+        'services.scan-to-bim' => [
+            'title'       => 'Scan to BIM Services | Architive',
+            'description' => 'Scan to BIM: we turn your surveyor point cloud into a Revit model of the existing building, plus plans and sections. Written quote before paid work.',
+            'image'       => 'assets/img/og/bim-scan.jpg',
+            'sitemap'     => [0.8, 'monthly'],
+        ],
         'permit-revisions' => [
             'title'       => 'Permit Drawing Revisions: Fix City Comments | Architive',
             'description' => 'Upload your drawings and city comment letter, answer a few questions and get an estimated cost before you send your enquiry. Permit revision drafting.',

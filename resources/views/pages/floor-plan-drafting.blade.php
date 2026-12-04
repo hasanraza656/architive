@@ -1,0 +1,68 @@
+@extends('layouts.app')
+
+@section('content')
+@include('partials.service-detail', ['d' => [
+    'key' => 'fpd', 'name' => '2D Floor Plan Drafting Services', 'type' => '2D floor plan drafting',
+    'desc' => config('seo.pages')['services.floor-plan-drafting']['description'],
+    'schemaItems' => ['2D floor plans from sketches, PDFs or surveys', 'Dimensioned and scaled plans', 'Area schedules and room labels', 'As-built and renovation floor plans', 'Plans ready for permit or 3D visualization'],
+    'eyebrow' => '2D floor plan drafting',
+    'title' => 'Clean 2D Floor Plans <em>From Whatever You Have.</em>',
+    'lead' => 'Send a sketch, PDF, survey or marked-up plan. We draft a scaled, dimensioned 2D floor plan in AutoCAD, with room labels and an area schedule if you need one, on your layers and standards.',
+    'heroItems' => ['From sketches, PDFs and surveys', 'Scaled and dimensioned', 'Room labels and area schedules', 'Ready for permit or 3D'],
+    'image' => ['key' => 'cad/adu-both-after', 'alt' => 'Dimensioned AutoCAD floor plans of an ADU drawn from marked-up concept plans'],
+    'cta' => 'Get a floor plan quote', 'topic' => '2D Floor Plan Drafting', 'service' => 'cad',
+    'note' => 'We prepare drawings for review. Where local rules require signed or sealed drawings, your locally licensed professional signs them.',
+    'gallery' => null,
+    'cardsEyebrow' => 'What we draft', 'cardsTitle' => 'Floor Plans for <em>Every Stage</em>',
+    'cardsLead' => 'The same plan can serve design, permit and sales. We draft it once, cleanly, so it can be reused.',
+    'cards' => [
+        ['icon' => 'pencil-ruler', 'title' => 'Plans from sketches', 'text' => 'Hand sketches and concept plans turned into dimensioned, scaled drawings.'],
+        ['icon' => 'file-text', 'title' => 'Plans from PDFs and scans', 'text' => 'Existing PDFs and scans redrawn as editable DWG. See PDF to CAD conversion.'],
+        ['icon' => 'home', 'title' => 'As-built and renovation plans', 'text' => 'Existing-condition plans from survey notes, measurements and photographs you provide.'],
+        ['icon' => 'grid', 'title' => 'Room labels and area schedules', 'text' => 'Clear labelling and area tables for design review, listings and submissions.'],
+        ['icon' => 'layers', 'title' => 'Furniture and layout plans', 'text' => 'Furnished layouts and test fits to compare options before design is fixed.'],
+        ['icon' => 'box', 'title' => 'Ready for 3D', 'text' => 'Plans drafted cleanly enough to move on to 3D floor plans or Revit.'],
+    ],
+    'forTitle' => 'For Anyone Who Needs <em>a Plan They Can Trust</em>',
+    'forItems' => [
+        ['Architects and designers', 'who need drafting capacity for plans while they focus on design.'],
+        ['Builders and contractors', 'who need a clean plan for quoting, setting out or site changes.'],
+        ['Real estate and property teams', 'who need accurate plans for listings, 3D floor plans or refurbishment.'],
+        ['Interior designers', 'who need measured plans and layouts before they start.'],
+    ],
+    'sendTitle' => 'What to <em>Send</em>',
+    'send' => [
+        'Sketches, PDFs, scans, photos of plans or survey notes',
+        'Key dimensions: overall sizes and any room measurements you have',
+        'Ceiling height, wall thickness and door and window sizes if known',
+        'Your title block, layers and text style, or an example sheet',
+        'What the plan is for: design, permit, listing or 3D',
+        'Your deadline and who reviews',
+    ],
+    'sendNote' => 'Missing dimensions? Tell us what you have. We list what we need before we quote, rather than guessing.',
+    'stepsTitle' => 'From Sketch to <em>Checked Plan</em>',
+    'stepsLead' => 'The steps are the same on every job, so you know what happens next.',
+    'steps' => [
+        ['n' => '01', 'icon' => 'upload', 'title' => 'Share what you have', 'text' => 'We review the files and list anything unclear.'],
+        ['n' => '02', 'icon' => 'file-text', 'title' => 'Written quote', 'text' => 'Scope, scale, format and delivery date are confirmed in writing before paid work starts.'],
+        ['n' => '03', 'icon' => 'pencil-ruler', 'title' => 'Draft', 'text' => 'Walls, openings, dimensions and labels are drawn to scale in AutoCAD.'],
+        ['n' => '04', 'icon' => 'settings', 'title' => 'Check', 'text' => 'Dimensions and areas are checked against your notes.'],
+        ['n' => '05', 'icon' => 'download', 'title' => 'Hand over', 'text' => 'You receive editable DWG and PDF files, with one round of changes included.'],
+    ],
+    'priceTitle' => 'What Decides <em>the Price</em>',
+    'price' => [
+        'Floor plan drafting is quoted per plan or per batch. The main factors are the size of the building, how clear the source is, the number of floors and how much annotation you need.',
+        'Send one real plan first. You get a written quote before any paid work. New to us? Ask about the <a href="' . pu('free-trial') . '">free trial</a>: one real plan of up to 1,000 sq ft.',
+    ],
+    'faqs' => [
+        1 => ['q' => 'Can you draft a floor plan from a hand sketch?', 'a' => 'Yes. Send the sketch with the dimensions you have. We draft a scaled plan and list anything we need to confirm.'],
+        2 => ['q' => 'Can you draft from a PDF or photo of a plan?', 'a' => 'Yes. We calibrate the scale against a known dimension and redraw the plan as an editable DWG.'],
+        3 => ['q' => 'Do you survey the building?', 'a' => 'No. We draft from the sketches, measurements and photographs you provide. If you need an on-site survey, your surveyor supplies it and we draft from it.'],
+        4 => ['q' => 'Can the plan be used for permit drawings?', 'a' => 'We prepare the drawings for review by your locally licensed professional, who signs and seals where the law requires it. See permit revisions.'],
+        5 => ['q' => 'Can you turn the plan into a 3D floor plan?', 'a' => 'Yes. A clean 2D plan is the best starting point for a 3D floor plan.'],
+        6 => ['q' => 'How do I get a quote?', 'a' => 'Send one plan through the contact form. We reply with a written scope and quote before any paid work starts.'],
+    ],
+    'related' => 'See also <a href="' . pu('services.cad') . '">CAD drafting services</a> and <a href="' . pu('services.pdf-to-cad') . '">PDF to CAD conversion</a>.',
+    'ctaTitle' => 'Send a Sketch or PDF. <em>Get a Plan.</em>',
+]])
+@endsection

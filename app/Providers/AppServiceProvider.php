@@ -45,7 +45,7 @@ class AppServiceProvider extends ServiceProvider
         $labels = [
             'about' => 'Who We Are', 'team' => 'Team', 'services.index' => 'Services',
             'services.visualization' => 'Architectural Visualization', 'services.exterior' => 'Exterior Rendering', 'services.interior' => 'Interior Rendering', 'services.floorplans' => '3D Floor Plans', 'services.animation' => 'Animation and 360 Views', 'services.rayon' => 'Rayon CAD Drafting', 'services.bim' => 'BIM and Revit',
-            'services.cad' => 'CAD Drafting', 'permit-revisions' => 'Permit Revisions', 'services.outsourcing' => 'Production Support',
+            'services.cad' => 'CAD Drafting', 'services.pdf-to-cad' => 'PDF to CAD Conversion', 'services.floor-plan-drafting' => '2D Floor Plan Drafting', 'services.scan-to-bim' => 'Scan to BIM', 'permit-revisions' => 'Permit Revisions', 'services.outsourcing' => 'Production Support',
             'collaborations.index' => 'Collaborations', 'process' => 'How It Works', 'faqs' => 'FAQs',
             'blog.index' => 'Blog', 'contact' => 'Contact', 'privacy' => 'Privacy Policy', 'terms' => 'Terms of Service', 'sitemap.html' => 'Sitemap',
         ];

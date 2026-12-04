@@ -18,6 +18,9 @@ class PageController extends Controller
     public function rayon()        { return view('pages.rayon'); }
     public function bim()           { return view('pages.bim'); }
     public function cad()           { return view('pages.cad'); }
+    public function pdfToCad()      { return view('pages.pdf-to-cad'); }
+    public function floorPlanDrafting() { return view('pages.floor-plan-drafting'); }
+    public function scanToBim()     { return view('pages.scan-to-bim'); }
     /** Production support is no longer a separate page; the old URL permanently redirects to Services. */
     public function outsourcing()   { return redirect()->away(pu('services.index'), 301); }
     public function process()       { return view('pages.process'); }
