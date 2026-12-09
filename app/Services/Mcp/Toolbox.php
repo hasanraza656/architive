@@ -251,7 +251,7 @@ class Toolbox
         $a = $this->valid($a, ['q' => 'nullable|string|max:80', 'limit' => 'nullable|integer|min:1|max:100']);
         $q = trim((string) ($a['q'] ?? ''));
         $limit = $this->limit($a);
-        $rows = User::customers()->withCount('orders')->when($q !== '', fn ($b) => $b->where(fn ($w) => $w
+        $rows = User::customers()->withCount(['orders' => fn ($o) => $o->listed()])->when($q !== '', fn ($b) => $b->where(fn ($w) => $w
             ->where('first_name', 'like', "%$q%")->orWhere('last_name', 'like', "%$q%")->orWhere('email', 'like', "%$q%")))
             ->orderByDesc('id')->limit($limit + 1)->get();
 
@@ -333,7 +333,7 @@ class Toolbox
     {
         $a = $this->valid($a, ['q' => 'nullable|string|max:80', 'status' => 'nullable|in:request,pending,active,delivered,completed,cancelled', 'customer_id' => 'nullable|integer', 'limit' => 'nullable|integer|min:1|max:100']);
         $limit = $this->limit($a);
-        $rows = Order::visibleTo($this->user)->with('customer')
+        $rows = Order::visibleTo($this->user)->listed()->with('customer')
             ->when(! empty($a['q']), fn ($b) => $b->where(fn ($w) => $w->where('number', 'like', '%' . $a['q'] . '%')->orWhere('title', 'like', '%' . $a['q'] . '%')))
             ->when(! empty($a['status']), fn ($b) => $b->where('status', $a['status']))
             ->when(! empty($a['customer_id']), fn ($b) => $b->where('customer_id', $a['customer_id']))

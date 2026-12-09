@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /** An order is also the invoice: line items + totals, then the shared workspace (chat, deliveries, timeline) once it is paid. */
 class Order extends Model
 {
+    public const SOURCE_DIRECT = 'direct';
+
     protected $guarded = ['id'];
 
     /** Deleting an order also removes its uploaded files from the private disk (database rows go via cascade). */
@@ -115,6 +117,38 @@ class Order extends Model
     public function scopeRunning($query)
     {
         return $query->whereIn('status', [OrderStatus::Active->value, OrderStatus::Delivered->value]);
+    }
+
+    /** A direct conversation: the always-open chat room of a customer, with no request, offer or invoice behind it. */
+    public function isDirect(): bool
+    {
+        return $this->source === self::SOURCE_DIRECT;
+    }
+
+    /** Everything that is a real order or request: lists, counts and totals ignore the direct chat rooms. */
+    public function scopeListed($query)
+    {
+        return $query->where(fn ($q) => $q->whereNull('orders.source')->orWhere('orders.source', '!=', self::SOURCE_DIRECT));
+    }
+
+    /** The customer's direct chat room; created on first use (also safe to call twice at once). */
+    public static function directFor(User $customer): self
+    {
+        $existing = static::where('customer_id', $customer->id)->where('source', self::SOURCE_DIRECT)->first();
+        if ($existing) {
+            return $existing;
+        }
+
+        $order = static::create([
+            'customer_id' => $customer->id,
+            'title' => 'Direct conversation',
+            'status' => OrderStatus::Request,
+            'source' => self::SOURCE_DIRECT,
+            'currency' => config('portal.currency'),
+        ]);
+        $order->update(['number' => 'CHAT-' . $customer->id]);
+
+        return $order;
     }
 
     /* ------------------------------------------------------------ State helpers */

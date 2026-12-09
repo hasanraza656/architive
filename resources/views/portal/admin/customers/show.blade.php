@@ -38,6 +38,24 @@
     </dialog>
 
     <div class="pgrid pgrid--main">
+        <div class="dstack">
+        @can('orders.view')
+        <section class="pcard dchat">
+            <div class="pcard__head"><h2 class="pcard__title"><x-icon name="message" /> Chat with {{ $customer->first_name ?: 'this customer' }}</h2></div>
+            <div class="pcard__body">
+                <p class="dchat__text">Write to this customer any time, even without a request or an order. They get the usual e-mail notifications.</p>
+                <div class="dchat__actions">
+                    <form method="post" action="{{ route('admin.customers.chat', $customer) }}" data-loading>@csrf
+                        <button class="pbtn pbtn--primary" type="submit" @disabled(! $customer->is_active)><x-icon name="message" /> {{ $chat ? 'Open chat' : 'Start chat' }}</button>
+                    </form>
+                    @if ($chat)
+                        <button class="pbtn pbtn--ghost" type="button" data-copy="{{ $chat->customerUrl() }}"><x-icon name="copy" /> <span data-copy-label>Copy chat link</span></button>
+                    @endif
+                </div>
+                @if ($chat)<small class="dchat__hint">The link opens this chat. If the customer is not signed in, they sign in first and are then taken straight to the chat.</small>@endif
+            </div>
+        </section>
+        @endcan
         <section class="pcard">
             <div class="pcard__head"><h2 class="pcard__title"><x-icon name="receipt" /> Orders ({{ $customer->orders->count() }})</h2></div>
             @forelse ($customer->orders as $o)
@@ -50,6 +68,7 @@
                 <div class="empty"><x-icon name="receipt" /><b>No orders yet</b><a class="pbtn pbtn--primary pbtn--sm" href="{{ route('admin.orders.create', ['customer' => $customer->id]) }}"><x-icon name="plus" /> Create the first order</a></div>
             @endforelse
         </section>
+        </div>
 
         <aside class="pcard">
             <div class="pcard__head"><h2 class="pcard__title"><x-icon name="user" /> Details</h2></div>

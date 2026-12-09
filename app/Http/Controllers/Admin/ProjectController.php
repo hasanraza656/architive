@@ -188,7 +188,7 @@ class ProjectController extends Controller
     {
         return [
             'people' => User::team()->where('is_active', true)->orderBy('first_name')->get(),
-            'orders' => Order::with('customer')->where('status', '!=', 'draft')->orderByDesc('id')->limit(200)->get(),
+            'orders' => Order::listed()->with('customer')->where('status', '!=', 'draft')->orderByDesc('id')->limit(200)->get(),
         ];
     }
 }

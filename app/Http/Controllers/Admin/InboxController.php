@@ -21,6 +21,7 @@ class InboxController extends Controller
     {
         $f = [
             'state' => in_array($request->query('state'), ['unread', 'read'], true) ? $request->query('state') : 'all',
+            'view' => $request->query('view') === 'messages' ? 'messages' : 'rooms',     // rooms = one row per conversation, newest message first
             'from' => in_array($request->query('from'), ['team', 'all'], true) ? $request->query('from') : 'customers',
             'customer' => (int) $request->query('customer'),
             'order' => trim((string) $request->query('order')),
@@ -30,23 +31,33 @@ class InboxController extends Controller
         ];
 
         $me = $request->user();
-        $query = $this->inbox->query($me)
-            ->when($f['from'] === 'customers', fn ($q) => $q->whereRaw("order_messages.user_id IN (SELECT id FROM users WHERE role = 'customer')"))
-            ->when($f['from'] === 'team', fn ($q) => $q->whereRaw("order_messages.user_id IN (SELECT id FROM users WHERE role IN ('admin', 'staff'))"))
-            ->when($f['customer'], fn ($q) => $q->whereHas('order', fn ($o) => $o->where('customer_id', $f['customer'])))
-            ->when($f['order'] !== '', fn ($q) => $q->whereHas('order', fn ($o) => $o->where(fn ($w) => $w
-                ->where('number', 'like', '%' . $f['order'] . '%')->orWhere('title', 'like', '%' . $f['order'] . '%'))))
-            ->when($f['q'] !== '', fn ($q) => $q->where('order_messages.body', 'like', '%' . $f['q'] . '%'))
-            ->when($f['date_from'], fn ($q) => $q->whereDate('order_messages.created_at', '>=', $f['date_from']))
-            ->when($f['date_to'], fn ($q) => $q->whereDate('order_messages.created_at', '<=', $f['date_to']));
+        // every filter of the page, applied to any message query (the list itself, and the "newest per conversation" lookup)
+        $apply = function ($q) use ($f, $me) {
+            $q->when($f['from'] === 'customers', fn ($q) => $q->whereRaw("order_messages.user_id IN (SELECT id FROM users WHERE role = 'customer')"))
+                ->when($f['from'] === 'team', fn ($q) => $q->whereRaw("order_messages.user_id IN (SELECT id FROM users WHERE role IN ('admin', 'staff'))"))
+                ->when($f['customer'], fn ($q) => $q->whereHas('order', fn ($o) => $o->where('customer_id', $f['customer'])))
+                ->when($f['order'] !== '', fn ($q) => $q->whereHas('order', fn ($o) => $o->where(fn ($w) => $w
+                    ->where('number', 'like', '%' . $f['order'] . '%')->orWhere('title', 'like', '%' . $f['order'] . '%'))))
+                ->when($f['q'] !== '', fn ($q) => $q->where('order_messages.body', 'like', '%' . $f['q'] . '%'))
+                ->when($f['date_from'], fn ($q) => $q->whereDate('order_messages.created_at', '>=', $f['date_from']))
+                ->when($f['date_to'], fn ($q) => $q->whereDate('order_messages.created_at', '<=', $f['date_to']));
 
-        if ($f['state'] === 'unread') {
-            $this->inbox->onlyUnread($query, $me);
-        } elseif ($f['state'] === 'read') {
-            $this->inbox->onlyRead($query, $me);
+            if ($f['state'] === 'unread') {
+                $this->inbox->onlyUnread($q, $me);
+            } elseif ($f['state'] === 'read') {
+                $this->inbox->onlyRead($q, $me);
+            }
+
+            return $q;
+        };
+
+        $query = $apply($this->inbox->query($me));
+        if ($f['view'] === 'rooms') {
+            $this->inbox->newestPerConversation($query, $apply($this->inbox->visible($me)));
         }
 
-        $messages = $query->orderByDesc('order_messages.id')->paginate(25)->withQueryString();
+        // newest message first; a conversation that just got a new message moves to the top
+        $messages = $query->orderByDesc('order_messages.created_at')->orderByDesc('order_messages.id')->paginate(25)->withQueryString();
 
         return view('portal.admin.inbox', [
             'messages' => $messages,

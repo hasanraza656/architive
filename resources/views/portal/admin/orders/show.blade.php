@@ -3,7 +3,6 @@
 @section('heading', 'Order ' . $order->number)
 
 @section('content')
-    <a class="crumb" href="{{ route('admin.orders.index') }}"><x-icon name="arrow-left" /> All orders</a>
     @include('portal.shared.workspace', ['isAdmin' => true, 'canBilling' => $canBilling])
 
     @if ($canBilling && \App\Services\Orders\InvoiceShare::canShare($order))

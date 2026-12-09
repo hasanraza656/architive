@@ -26,7 +26,7 @@ class CustomerController extends Controller
     {
         $q = trim((string) $request->query('q'));
         $customers = User::customers()
-            ->withCount('orders')
+            ->withCount(['orders' => fn ($o) => $o->listed()])
             ->withSum(['orders as paid_cents' => fn ($o) => $o->whereNotNull('paid_at')], 'total_cents')
             ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
                 ->where('first_name', 'like', "%$q%")->orWhere('last_name', 'like', "%$q%")
@@ -46,6 +46,8 @@ class CustomerController extends Controller
         $customer = User::create($request->customerData() + ['role' => User::ROLE_CUSTOMER, 'is_active' => true]);
 
         // the welcome e-mail is optional (tick box, on by default); a mail-server problem never stops the customer from being created
+        \App\Models\Order::directFor($customer);   // the customer can be written to straight away, before any request or order exists
+
         $welcome = $request->wantsWelcome() ? $this->mailer->send($customer->email, new WelcomeCustomer($customer)) : null;
 
         if ($request->expectsJson()) {
@@ -67,6 +69,14 @@ class CustomerController extends Controller
         };
     }
 
+    /** Opens the customer's direct chat (created the first time), so the team can write to them before any request or order exists. */
+    public function chat(User $customer): RedirectResponse
+    {
+        abort_unless($customer->isCustomer() && $customer->is_active, 404);
+
+        return redirect()->route('admin.orders.show', \App\Models\Order::directFor($customer));
+    }
+
     /** Manual "send the welcome e-mail" button (customer page and order page). */
     public function welcome(User $customer): RedirectResponse
     {
@@ -81,9 +91,10 @@ class CustomerController extends Controller
 
     public function show(User $customer)
     {
-        $customer->load(['orders' => fn ($q) => $q->latest('id')]);
+        $customer->load(['orders' => fn ($q) => $q->listed()->latest('id')]);
+        $chat = \App\Models\Order::where('customer_id', $customer->id)->where('source', \App\Models\Order::SOURCE_DIRECT)->first();
 
-        return view('portal.admin.customers.show', compact('customer'));
+        return view('portal.admin.customers.show', compact('customer', 'chat'));
     }
 
     /** Removes the customer together with all of their orders, requests, messages and files. */

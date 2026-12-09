@@ -15,7 +15,7 @@
     <div class="phead">
         <div>
             <h1 class="phead__title">Inbox</h1>
-            <p class="phead__sub">Every message from every order and request in one place.</p>
+            <p class="phead__sub">{{ $f['view'] === 'rooms' ? 'One row per conversation. The one with the newest message is always on top.' : 'Every message from every order and request in one place, newest first.' }}</p>
         </div>
         <div class="phead__actions">
             <form method="post" action="{{ route('admin.inbox.read-all') }}" data-loading>@csrf
@@ -24,14 +24,21 @@
         </div>
     </div>
 
-    <div class="pills" role="navigation" aria-label="Filter by read state" style="margin-bottom:.9rem">
-        <a class="pill {{ $state === 'all' ? 'is-on' : '' }}" href="{{ route('admin.inbox', $keep(['state' => null])) }}">All</a>
-        <a class="pill {{ $state === 'unread' ? 'is-on' : '' }}" href="{{ route('admin.inbox', $keep(['state' => 'unread'])) }}">Unread <small data-inbox-count>{{ $unread }}</small></a>
-        <a class="pill {{ $state === 'read' ? 'is-on' : '' }}" href="{{ route('admin.inbox', $keep(['state' => 'read'])) }}">Read</a>
+    <div class="ibx-bar">
+        <div class="pills" role="navigation" aria-label="Filter by read state">
+            <a class="pill {{ $state === 'all' ? 'is-on' : '' }}" href="{{ route('admin.inbox', $keep(['state' => null])) }}">All</a>
+            <a class="pill {{ $state === 'unread' ? 'is-on' : '' }}" href="{{ route('admin.inbox', $keep(['state' => 'unread'])) }}">Unread <small data-inbox-count>{{ $unread }}</small></a>
+            <a class="pill {{ $state === 'read' ? 'is-on' : '' }}" href="{{ route('admin.inbox', $keep(['state' => 'read'])) }}">Read</a>
+        </div>
+        <div class="ibx-seg" role="navigation" aria-label="How to list the messages">
+            <a class="ibx-seg__b {{ $f['view'] === 'rooms' ? 'is-on' : '' }}" href="{{ route('admin.inbox', $keep(['view' => null])) }}" @if ($f['view'] === 'rooms') aria-current="true" @endif title="One row per conversation, newest message first"><x-icon name="message" /> Conversations</a>
+            <a class="ibx-seg__b {{ $f['view'] === 'messages' ? 'is-on' : '' }}" href="{{ route('admin.inbox', $keep(['view' => 'messages'])) }}" @if ($f['view'] === 'messages') aria-current="true" @endif title="Every single message, newest first"><x-icon name="layers" /> All messages</a>
+        </div>
     </div>
 
     <form class="pcard ibx-filters" method="get" action="{{ route('admin.inbox') }}" role="search" aria-label="Filter messages">
         @if ($state !== 'all')<input type="hidden" name="state" value="{{ $state }}">@endif
+        @if ($f['view'] === 'messages')<input type="hidden" name="view" value="messages">@endif
         <div class="pfield ibx-filters__q">
             <label for="ibxQ">Search</label>
             <div class="search" style="max-width:none"><x-icon name="search" /><input class="pinput" id="ibxQ" type="search" name="q" value="{{ $f['q'] }}" placeholder="Words inside a message"></div>

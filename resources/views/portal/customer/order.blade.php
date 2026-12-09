@@ -3,7 +3,6 @@
 @section('heading', 'Order ' . $order->number)
 
 @section('content')
-    <a class="crumb" href="{{ route('customer.dashboard') }}"><x-icon name="arrow-left" /> My orders</a>
     @if ($canceledCheckout)
         <div class="pflash pflash--info"><x-icon name="info" /><span>Payment was not completed. You can try again whenever you are ready.</span></div>
     @endif

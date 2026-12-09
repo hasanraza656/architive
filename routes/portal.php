@@ -38,6 +38,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('customers/create', [Admin\CustomerController::class, 'create'])->middleware('can:customers.create')->name('customers.create');
         Route::post('customers', [Admin\CustomerController::class, 'store'])->middleware('can:customers.create')->name('customers.store');
         Route::get('customers/{customer}', [Admin\CustomerController::class, 'show'])->middleware('can:customers.view')->name('customers.show');
+        Route::post('customers/{customer}/chat', [Admin\CustomerController::class, 'chat'])->middleware('can:orders.view')->name('customers.chat');
         Route::post('customers/{customer}/welcome', [Admin\CustomerController::class, 'welcome'])->middleware('can:customers.edit')->name('customers.welcome');
         Route::get('customers/{customer}/edit', [Admin\CustomerController::class, 'edit'])->middleware('can:customers.edit')->name('customers.edit');
         Route::put('customers/{customer}', [Admin\CustomerController::class, 'update'])->middleware('can:customers.edit')->name('customers.update');

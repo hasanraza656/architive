@@ -15,22 +15,22 @@ class DashboardController extends Controller
 {
     public function __invoke()
     {
-        $count = fn (OrderStatus ...$s) => Order::whereIn('status', array_map(fn ($x) => $x->value, $s))->count();
+        $count = fn (OrderStatus ...$s) => Order::whereIn('status', array_map(fn ($x) => $x->value, $s))->listed()->count();
 
         $stats = [
             'customers' => User::customers()->count(),
-            'orders' => Order::whereNotIn('status', [OrderStatus::Draft->value, OrderStatus::Request->value])->count(),
+            'orders' => Order::listed()->whereNotIn('status', [OrderStatus::Draft->value, OrderStatus::Request->value])->count(),
             'requests' => $count(OrderStatus::Request),
             'active' => $count(OrderStatus::Active, OrderStatus::Delivered),
             'completed' => $count(OrderStatus::Completed),
             'cancelled' => $count(OrderStatus::Cancelled),
             'awaiting' => $count(OrderStatus::Pending),
-            'revenue' => (int) Order::whereNotNull('paid_at')->where('status', '!=', OrderStatus::Cancelled->value)->sum('total_cents'),
+            'revenue' => (int) Order::listed()->whereNotNull('paid_at')->where('status', '!=', OrderStatus::Cancelled->value)->sum('total_cents'),
         ];
 
         $upcoming = Order::with('customer')->running()->whereNotNull('due_at')->orderBy('due_at')->limit(8)->get();
-        $newRequests = Order::with('customer')->where('status', OrderStatus::Request->value)->latest('id')->limit(6)->get();
-        $recent = Order::with('customer')->whereNotIn('status', [OrderStatus::Draft->value, OrderStatus::Request->value])->latest('id')->limit(6)->get();
+        $newRequests = Order::listed()->with('customer')->where('status', OrderStatus::Request->value)->latest('id')->limit(6)->get();
+        $recent = Order::listed()->with('customer')->whereNotIn('status', [OrderStatus::Draft->value, OrderStatus::Request->value])->latest('id')->limit(6)->get();
         $activity = OrderEvent::with(['order', 'user'])->latest('id')->limit(8)->get();
 
         // conversations where someone else wrote something this person has not read yet

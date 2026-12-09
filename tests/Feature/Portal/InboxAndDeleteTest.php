@@ -43,6 +43,27 @@ class InboxAndDeleteTest extends PortalTestCase
         $this->get('/admin/orders/' . $order->number . '?m=' . $first->id)->assertOk();   // jump link target renders
     }
 
+    public function test_inbox_shows_one_row_per_conversation_newest_message_first(): void
+    {
+        $admin = $this->admin();
+        $a = $this->customer('a@example.test', ['first_name' => 'Alma']);
+        $b = $this->customer('b@example.test', ['first_name' => 'Boris']);
+        $orderA = $this->order($a, $admin);
+        $orderB = $this->order($b, $admin);
+        $chat = app(ChatService::class);
+        $chat->post($orderA, $a, 'Alpha one');
+        $chat->post($orderB, $b, 'Beta one');
+        $chat->post($orderA, $a, 'Alpha two');          // the older conversation gets a newer message: it must move to the top
+        $this->actingAs($admin);
+
+        $this->get('/admin/inbox')->assertOk()->assertSeeInOrder(['Alpha two', 'Beta one'])->assertDontSee('Alpha one');
+        $this->get('/admin/inbox?view=messages')->assertOk()->assertSeeInOrder(['Alpha two', 'Beta one', 'Alpha one']);
+
+        $chat->post($orderB, $b, 'Beta two');           // now the other conversation is the newest
+        $this->get('/admin/inbox')->assertOk()->assertSeeInOrder(['Beta two', 'Alpha two'])->assertDontSee('Beta one');
+        $this->get('/admin/inbox?q=Alpha')->assertOk()->assertSee('Alpha two')->assertDontSee('Beta two');
+    }
+
     public function test_mark_unread_read_and_read_all(): void
     {
         [$admin, , $order, $first, $second] = $this->thread();

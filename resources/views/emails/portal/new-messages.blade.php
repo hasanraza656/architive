@@ -2,7 +2,7 @@
 @section('title', 'New message')
 @section('preheader', $messages->last()->user->name . ': ' . \Illuminate\Support\Str::limit($messages->last()->body ?: 'Sent a file', 80))
 @section('kicker', $messages->count() > 1 ? $messages->count() . ' new messages' : 'New message')
-@section('heading', ($toAdmin ? $messages->last()->user->name : 'The Architive team') . ' wrote to you about ' . $order->number)
+@section('heading', ($toAdmin ? $messages->last()->user->name : 'The Architive team') . ($order->isDirect() ? ' wrote to you' : ' wrote to you about ' . $order->number))
 @section('content')
     @foreach ($messages->take(-5) as $m)
         @php

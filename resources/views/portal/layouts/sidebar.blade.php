@@ -5,7 +5,7 @@
     $inboxUnread = $team && $u->hasPermission('inbox.view') ? app(\App\Services\Chat\Inbox::class)->unreadCount($u) : 0;
     $seesOrders = $u->hasPermission('orders.view');
     $onReq = $team && request()->routeIs('admin.orders.index') && request('status') === 'request';
-    $reqCount = $team && $seesOrders ? \App\Models\Order::where('status', 'request')->count() : 0;
+    $reqCount = $team && $seesOrders ? \App\Models\Order::listed()->where('status', 'request')->count() : 0;
     $openTasks = $team ? $u->openTaskCount() : 0;
 
     // [route, label, icon, active-match, permission needed (null = everyone on the team)]

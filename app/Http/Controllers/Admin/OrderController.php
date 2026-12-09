@@ -25,14 +25,14 @@ class OrderController extends Controller
         $status = $request->query('status');
         $q = trim((string) $request->query('q'));
 
-        $orders = Order::visibleTo($request->user())->with('customer')
+        $orders = Order::visibleTo($request->user())->listed()->with('customer')
             ->when($status && OrderStatus::tryFrom($status), fn ($query) => $query->where('status', $status))
             ->when($q !== '', fn ($query) => $query->where(fn ($w) => $w
                 ->where('number', 'like', "%$q%")->orWhere('title', 'like', "%$q%")
                 ->orWhereHas('customer', fn ($c) => $c->where('first_name', 'like', "%$q%")->orWhere('last_name', 'like', "%$q%")->orWhere('email', 'like', "%$q%"))))
             ->latest('id')->paginate(15)->withQueryString();
 
-        $counts = Order::visibleTo($request->user())->selectRaw('status, count(*) as c')->groupBy('status')->pluck('c', 'status');
+        $counts = Order::visibleTo($request->user())->listed()->selectRaw('status, count(*) as c')->groupBy('status')->pluck('c', 'status');
 
         return view('portal.admin.orders.index', compact('orders', 'status', 'q', 'counts'));
     }

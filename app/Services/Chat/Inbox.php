@@ -21,15 +21,28 @@ class Inbox
         return '(SELECT COALESCE(MAX(s.last_read_message_id), 0) FROM order_read_states s WHERE s.order_id = order_messages.order_id AND s.user_id = ' . (int) $viewer->id . ')';
     }
 
-    /** Text messages (offer cards are system messages) in the viewer's conversations, with an `is_unread` flag. */
-    public function query(User $viewer): Builder
+    /** Every text message (offer cards are system messages) in the viewer's conversations: no columns chosen, no ordering. */
+    public function visible(User $viewer): Builder
     {
         return OrderMessage::query()
+            ->where('order_messages.kind', 'text')
+            ->whereIn('order_messages.order_id', Order::visibleTo($viewer)->select('orders.id'));
+    }
+
+    /** Text messages in the viewer's conversations, with an `is_unread` flag. */
+    public function query(User $viewer): Builder
+    {
+        return $this->visible($viewer)
             ->select('order_messages.*')
             ->selectRaw('(order_messages.user_id != ? AND order_messages.id > ' . $this->marker($viewer) . ') AS is_unread', [$viewer->id])
-            ->where('order_messages.kind', 'text')
-            ->whereIn('order_messages.order_id', Order::visibleTo($viewer)->select('orders.id'))
             ->with(['order.customer', 'user', 'files']);
+    }
+
+    /** Keep only the newest of the matching messages in each conversation (one row per chat room), newest conversation first. */
+    public function newestPerConversation(Builder $list, Builder $matching): Builder
+    {
+        return $list
+            ->whereIn('order_messages.id', $matching->select(DB::raw('MAX(order_messages.id)'))->groupBy('order_messages.order_id'));
     }
 
     public function onlyUnread(Builder $q, User $viewer): Builder
