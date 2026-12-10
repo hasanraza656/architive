@@ -85,6 +85,19 @@ class Order extends Model
         return $this->hasMany(OrderChatMember::class);
     }
 
+    /** Orders a customer takes part in: their own, plus conversations they were added to by the team (several customers on one project). */
+    public function scopeForCustomer($query, User $user)
+    {
+        return $query->where(fn ($q) => $q->where('orders.customer_id', $user->id)
+            ->orWhereIn('orders.id', OrderChatMember::where('user_id', $user->id)->select('order_id')));
+    }
+
+    /** True for the customer the order belongs to (the one who pays and accepts); other customers in the chat only talk. */
+    public function isOwnedBy(User $user): bool
+    {
+        return (int) $user->id === (int) $this->customer_id;
+    }
+
     public function hasChatMember(User $user): bool
     {
         return $this->chatMembers()->where('user_id', $user->id)->exists();
@@ -97,7 +110,7 @@ class Order extends Model
             return $query;
         }
         if ($user->isCustomer()) {
-            return $query->where('customer_id', $user->id)->where('status', '!=', OrderStatus::Draft->value);
+            return $query->forCustomer($user)->where('status', '!=', OrderStatus::Draft->value);
         }
         if ($user->isStaff()) {
             return $query->where('status', '!=', OrderStatus::Draft->value)

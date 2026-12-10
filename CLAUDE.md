@@ -278,3 +278,8 @@ How it is used:
 - All real order/request lists, counts, totals and MCP tools use `Order::listed()` (excludes direct chats); the Inbox, unread counts and chat e-mails treat it like any conversation (e-mail heading: "X wrote to you").
 - Customer page has a Chat card with **Copy chat link** (`$chat->customerUrl()` = `/account/orders/CHAT-5`). Not signed in -> sign-in code -> Laravel's intended URL sends them straight to the chat (also after the one-time welcome step). Customer home shows a "Chat with Architive" card with the unread count (only once the chat exists).
 - Workspace: `$direct` hides the Details toggle, side panel and progress (CSS `.ws--direct`). Tests: `DirectChatTest`.
+
+## 4w. Several customers in one chat (2026-12-10)
+- Admin (permission `chat.manage_members`) opens the chat's "People" drawer > **Add another customer**: type an e-mail (existing customer from the list, or a new e-mail + name, the account is created like a website request and signs in with a code). Stored in `order_chat_members` (same table as team members, no migration); `ChatService::addMember` now accepts customers (never the order's owner). `Order::scopeForCustomer()` / `hasChatMember` / `OrderPolicy::view` give them the chat, dashboard card ("Group chat with Architive") and `/account/orders/{n}` link.
+- Added customers only talk: `Order::isOwnedBy()` gates pay, accept/revision and `can_pay`; workspace `$coCustomer` hides invoice tab, prices, banners and action buttons.
+- E-mails are per customer (`ChatNotifier::notifyCustomer`, own read state/online/cool-down): every customer except the writer is mailed about team AND other customers' messages; team is mailed when any customer writes. Tests: `GroupCustomersTest`.

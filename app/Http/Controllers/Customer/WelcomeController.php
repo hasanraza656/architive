@@ -38,7 +38,7 @@ class WelcomeController extends Controller
             'profile_completed_at' => now(),
         ]);
 
-        $hasOrders = Order::listed()->where('customer_id', $user->id)->exists();
+        $hasOrders = Order::listed()->forCustomer($user)->exists();
 
         // someone who arrived through a link (for example to their chat) is taken straight there
         if ($request->session()->has('url.intended')) {

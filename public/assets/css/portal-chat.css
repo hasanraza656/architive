@@ -294,3 +294,44 @@ body.vlb-open { overflow: hidden; }
   .chat__tools .chat__btn { width: 38px; height: 38px; }
   .msg { max-width: 92%; }
 }
+
+/* add another customer to a chat (drawer) */
+.cmembers__add--customer form { display: grid; }
+.cmembers__add--customer .pinput { width: 100%; }
+.cmembers__add--customer .pbtn { justify-self: start; }
+
+/* customer picker in the People drawer */
+.cpick { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.cpick__search { position: relative; border-bottom: 1px solid var(--line); }
+.cpick__search svg { position: absolute; left: .85rem; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+.cpick__search .pinput { width: 100%; border: 0; border-radius: 0; background: transparent; padding-left: 2.4rem; box-shadow: none; }
+.cpick__list { max-height: 230px; overflow-y: auto; display: grid; gap: .25rem; padding: .4rem; }
+.cpick__list .cmembers__cand[hidden], .cpick__none[hidden] { display: none; }
+.cpick__none { margin: 0; padding: .8rem; color: var(--ink-3); font-size: .85rem; text-align: center; }
+.cpick__new { margin-top: .7rem; border: 1px dashed var(--line); border-radius: 14px; padding: .2rem .9rem; }
+.cpick__new summary { cursor: pointer; padding: .65rem 0; font: 600 .74rem/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; list-style: none; display: flex; align-items: center; gap: .45rem; }
+.cpick__new summary::-webkit-details-marker { display: none; }
+.cpick__new summary svg { width: 15px; height: 15px; }
+.cpick__new form { display: grid; gap: .45rem; padding: .2rem 0 .9rem; }
+.cpick__new form small { color: var(--ink-3); font-size: .78rem; }
+
+/* customer picker: clean full-width rows */
+.cpick__list { display: block; padding: .35rem; }
+.cpick__list .cmembers__cand { width: 100%; border: 0; border-radius: 10px; padding: .55rem .6rem; margin: 0; }
+.cpick__list .cmembers__cand + .cmembers__cand { margin-top: 2px; }
+.cpick__list .cmembers__cand:hover, .cpick__list .cmembers__cand:focus-visible { background: var(--surface-2); outline: 0; }
+.cpick__list .cmembers__cand > svg:last-child { margin-left: auto; flex: none; width: 16px; height: 16px; color: var(--ink-3); }
+.cpick__list .cmembers__cand:hover > svg:last-child { color: var(--ink); }
+.cpick__list .cmembers__cand b { display: block; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cpick__list .cmembers__cand small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cpick__search .pinput:focus { outline: 0; box-shadow: none; }
+.cpick:focus-within { border-color: var(--ink); }
+
+/* People drawer: never wider than the panel (long e-mails shorten instead of pushing Remove off-screen) */
+.cmembers { grid-template-columns: minmax(0, 1fr); min-width: 0; overflow-x: hidden; }
+.cmembers > *, .cpick, .cpick__list, .cpick__new, .cmembers__add { min-width: 0; max-width: 100%; }
+.cmembers__list li { min-width: 0; }
+.cmembers__who b, .cmembers__who small { overflow: hidden; text-overflow: ellipsis; }
+.cmembers__list li .pbtn { flex: none; }
+.cpick__list .cmembers__cand > span:nth-of-type(2) { flex: 1 1 0; min-width: 0; }
+.cmembers__cand { min-width: 0; max-width: 100%; }

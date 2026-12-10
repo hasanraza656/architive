@@ -13,7 +13,7 @@ class DashboardController extends Controller
     public function __invoke(Request $request)
     {
         $user = $request->user();
-        $orders = Order::listed()->where('customer_id', $user->id)
+        $orders = Order::listed()->forCustomer($user)
             ->where('status', '!=', OrderStatus::Draft->value)
             ->withCount(['messages as unread_count' => function ($q) use ($user) {
                 $q->where('user_id', '!=', $user->id)
@@ -33,8 +33,8 @@ class DashboardController extends Controller
         ];
 
         // the direct chat with the studio (only shown once the team has started it)
-        $chat = Order::where('customer_id', $user->id)->where('source', Order::SOURCE_DIRECT)->first();
+        $chats = Order::where('source', Order::SOURCE_DIRECT)->forCustomer($user)->get();
 
-        return view('portal.customer.dashboard', compact('orders', 'requests', 'stats', 'chat'));
+        return view('portal.customer.dashboard', compact('orders', 'requests', 'stats', 'chats'));
     }
 }

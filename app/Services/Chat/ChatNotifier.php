@@ -34,9 +34,15 @@ class ChatNotifier
         if ($message->kind === 'system') {
             return;
         }
-        $toAdmin = $sender->isCustomer();      // customer wrote -> the team is notified, a team member wrote -> the customer is
-        $this->notifySide($order, $toAdmin, immediate: true);
-        $this->notifyMentions($message);
+        // a customer wrote -> the team is notified; every customer in the chat (except the writer) is told about team and customer messages
+        if ($sender->isCustomer()) {
+            $this->notifySide($order, true, immediate: true);
+        }
+        foreach ($this->customerRecipients($order) as $customer) {
+            if ($customer->id !== $sender->id) {
+                $this->notifyCustomer($order, $customer, immediate: true);
+            }
+        }        $this->notifyMentions($message);
     }
 
     /** A team member was added to the conversation: tell them once. */
@@ -45,7 +51,8 @@ class ChatNotifier
         if ($member->id === $by->id) {
             return;
         }
-        $this->mailer->send($member->email, new ChatMention($order, $member, $by, 'added', null, route('admin.orders.show', $order) . '#chat'));
+        $link = $member->isTeam() ? route('admin.orders.show', $order) . '#chat' : $order->customerUrl() . '#chat';
+        $this->mailer->send($member->email, new ChatMention($order, $member, $by, 'added', null, $link));
     }
 
     /** People tagged with @ get their own e-mail unless they are on the page right now or were e-mailed a moment ago. */
@@ -77,8 +84,9 @@ class ChatNotifier
             ->with('customer')->get();
 
         foreach ($orders as $order) {
-            foreach ([true, false] as $toAdmin) {
-                $sent += $this->notifySide($order, $toAdmin, immediate: false) ? 1 : 0;
+            $sent += $this->notifySide($order, true, immediate: false) ? 1 : 0;
+            foreach ($this->customerRecipients($order) as $customer) {
+                $sent += $this->notifyCustomer($order, $customer, immediate: false) ? 1 : 0;
             }
         }
 
@@ -86,6 +94,47 @@ class ChatNotifier
     }
 
     /* ------------------------------------------------------------ internals */
+
+    /** The order's own customer plus every customer added to its conversation (each one is tracked and e-mailed on their own). */
+    private function customerRecipients(Order $order): \Illuminate\Support\Collection
+    {
+        $ids = $order->chatMembers()->pluck('user_id')->push($order->customer_id)->unique();
+
+        return User::whereIn('id', $ids)->where('role', User::ROLE_CUSTOMER)->where('is_active', true)->get();
+    }
+
+    /** One customer's quiet e-mail: their own read state, online flag and cool-down. */
+    private function notifyCustomer(Order $order, User $customer, bool $immediate): bool
+    {
+        $row = OrderReadState::where('order_id', $order->id)->where('user_id', $customer->id)->first();
+        if ($row && $row->isOnline()) {
+            return false;
+        }
+        $after = max((int) $row?->last_read_message_id, (int) $row?->last_emailed_message_id);
+
+        $query = $order->messages()->with(['user', 'files'])->where('kind', 'text')
+            ->where('user_id', '!=', $customer->id)->where('id', '>', $after);
+        if (! $immediate) {
+            $query->where('created_at', '<=', now()->subMinutes(config('portal.chat.digest_after_minutes')));
+        }
+        $messages = $query->get();
+        if ($messages->isEmpty() || ! $customer->email) {
+            return false;
+        }
+        if ($row?->last_emailed_at && $row->last_emailed_at->gt(now()->subMinutes(config('portal.chat.email_cooldown_minutes')))) {
+            return false;
+        }
+
+        $ok = $this->mailer->send($customer->email, new NewChatMessages($order, $messages, false));
+        if ($ok) {
+            OrderReadState::updateOrCreate(
+                ['order_id' => $order->id, 'user_id' => $customer->id],
+                ['last_emailed_at' => now(), 'last_emailed_message_id' => (int) $messages->max('id')],
+            );
+        }
+
+        return $ok;
+    }
 
     private function notifySide(Order $order, bool $toAdmin, bool $immediate): bool
     {

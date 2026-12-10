@@ -814,6 +814,26 @@
   document.addEventListener('portal:drawer', function (e) {
     var m = e.detail.el.querySelector('[data-members]'); if (!m) { return; }
     function done() { request('GET', C.urls.feed + '?after=' + lastId).then(function (f) { apply(f, false); }); openMembersRefresh(); }
+    var cq = m.querySelector('[data-cpick-q]');
+    if (cq) {
+      cq.addEventListener('input', function () {
+        var q = cq.value.trim().toLowerCase(), shown = 0;
+        $$('[data-cpick-list] [data-search]', m).forEach(function (b) { var on = !q || b.getAttribute('data-search').indexOf(q) !== -1; b.hidden = !on; if (on) { shown++; } });
+        var none = m.querySelector('[data-cpick-none]'); if (none) { none.hidden = shown > 0; }
+        var nf = m.querySelector('[data-add-customer]');
+        if (!shown && nf && q.indexOf('@') > 0 && !nf.elements.email.value) { nf.elements.email.value = q; }
+      });
+    }
+    var cf = m.querySelector('[data-add-customer]');
+    if (cf) {
+      cf.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var btn = cf.querySelector('button[type=submit]'); btn.disabled = true;
+        request('POST', m.getAttribute('data-add-url'), { email: cf.elements.email.value.trim(), name: cf.elements.name.value.trim() })
+          .then(function (r) { C.peopleCount = r.count; done(); toast('Customer added to the chat.'); })
+          .catch(function (x) { btn.disabled = false; toast(x.message || 'Could not add this customer.'); });
+      });
+    }
     m.addEventListener('click', function (ev) {
       var add = ev.target.closest('[data-add]'), rem = ev.target.closest('[data-remove]');
       if (add) { add.disabled = true; request('POST', m.getAttribute('data-add-url'), { user_id: parseInt(add.getAttribute('data-add'), 10) }).then(function (r) { C.peopleCount = r.count; done(); }).catch(function (x) { add.disabled = false; toast(x.message); }); }

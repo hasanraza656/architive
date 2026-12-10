@@ -52,4 +52,23 @@ class DirectChatTest extends PortalTestCase
         $this->get('/account/orders/' . $chat->number)->assertRedirect(route('customer.login'));
         $this->assertSame($chat->customerUrl(), session('url.intended'));
     }
+
+    public function test_dashboard_lists_every_conversation_with_unread_messages(): void
+    {
+        $admin = $this->admin();
+        $a = $this->customer('a@example.test', ['first_name' => 'Alma']);
+        $b = $this->customer('b@example.test', ['first_name' => 'Boris']);
+        $chat = Order::directFor($a);                       // a direct chat counts too
+        $order = $this->order($b, $admin);
+        $svc = app(ChatService::class);
+        $svc->post($chat, $a, 'Direct hello one');
+        $svc->post($chat, $a, 'Direct hello two');
+        $svc->post($order, $b, 'Order question');
+
+        $this->actingAs($admin)->get('/admin/dashboard')->assertOk()
+            ->assertSee('Direct hello two')->assertDontSee('Direct hello one')->assertSee('Order question')->assertSee('Direct conversation');
+
+        $this->get('/admin/orders/' . $chat->number)->assertOk();     // opening it marks it read
+        $this->get('/admin/dashboard')->assertOk()->assertDontSee('Direct hello two')->assertSee('Order question');
+    }
 }

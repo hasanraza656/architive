@@ -4,7 +4,8 @@
      Behaviour: public/assets/js/portal-workspace.js, styles: public/assets/css/portal-workspace.css --}}
 @php
     use App\Enums\OrderStatus as S;
-    $canBilling = $canBilling ?? true;          // team members who were only added to the chat do not see prices or the invoice
+    $coCustomer = ! $isAdmin && ! $order->isOwnedBy(auth()->user());     // a customer added to someone else's chat: talks only, no prices, payment or acceptance
+    $canBilling = $canBilling ?? ! $coCustomer;          // team members who were only added to the chat do not see prices or the invoice
     $defaultTab = match (true) {
         $canBilling && ($order->status === S::Pending || $order->status === S::Draft) => 'invoice',
         $order->status === S::Request => 'chat',
@@ -12,7 +13,7 @@
         default => 'chat',
     };
     // The customer's "Pay securely" box is the one thing that must never hide: it stays above the tabs. All other notes live in the side panel.
-    $notesInSide = $isAdmin || $order->status !== S::Pending;
+    $notesInSide = $isAdmin || $coCustomer || $order->status !== S::Pending;
     $direct = $order->isDirect();                 // a plain chat with a customer: no offer, progress or details to show
     $attention = ! $direct && ($notesInSide && in_array($order->status, [S::Request, S::Draft, S::Pending, S::Delivered], true)) || $order->status === S::Cancelled;
     $backUrl = $backUrl ?? ($isAdmin ? ($direct ? route('admin.customers.show', $order->customer_id) : route('admin.orders.index')) : route('customer.dashboard'));
@@ -23,7 +24,7 @@
 
 <div class="ws__grid">
     <div class="ws__main" style="min-width:0">
-        @unless ($notesInSide)
+        @unless ($notesInSide || $coCustomer)
             @include($isAdmin ? 'portal.admin.orders._banners' : 'portal.customer._banners')
         @endunless
 
@@ -83,11 +84,11 @@
                 @if ($order->status === S::Cancelled)
                     <div class="banner banner--red"><x-icon name="x" /> <span>This order was cancelled{{ $order->cancel_reason ? ': ' . $order->cancel_reason : '.' }}</span></div>
                 @endif
-                <div class="ohead__actions no-print">
+                @unless ($coCustomer)<div class="ohead__actions no-print">
                     @include($isAdmin ? 'portal.admin.orders._head-actions' : 'portal.customer._head-actions', ['canBilling' => $canBilling])
-                </div>
+                </div>@endunless
             </section>
-            @if ($notesInSide)
+            @if ($notesInSide && ! $coCustomer)
                 <div class="ws__notes">@include($isAdmin ? 'portal.admin.orders._banners' : 'portal.customer._banners')</div>
             @endif
             @if ($order->status !== S::Cancelled)

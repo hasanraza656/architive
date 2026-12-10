@@ -6,15 +6,15 @@
     @php use App\Enums\OrderStatus as S; @endphp
     @php $empty = $orders->isEmpty() && $requests->isEmpty(); @endphp
 
-    @if ($chat)
+    @foreach ($chats as $chat)
         @php $chatUnread = app(\App\Services\Chat\ChatService::class)->unreadCount($chat, auth()->user()); @endphp
         <a class="chatcard" href="{{ route('customer.orders.show', $chat) }}">
             <span class="chatcard__ic"><x-icon name="message" /></span>
-            <span class="chatcard__txt"><b>Chat with Architive</b><small>Write to the team any time{{ $chatUnread ? ' · ' . $chatUnread . ' new' : '' }}</small></span>
+            <span class="chatcard__txt"><b>{{ $chat->isOwnedBy(auth()->user()) ? 'Chat with Architive' : 'Group chat with Architive' }}</b><small>Write to the team any time{{ $chatUnread ? ' · ' . $chatUnread . ' new' : '' }}</small></span>
             @if ($chatUnread)<span class="chatcard__n">{{ $chatUnread }}</span>@endif
             <x-icon name="arrow-right" />
         </a>
-    @endif
+    @endforeach
 
     @if ($empty)
         {{-- brand-new customer: one clear next step, nothing else to get lost in --}}

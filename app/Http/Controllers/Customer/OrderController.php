@@ -36,6 +36,7 @@ class OrderController extends Controller
     public function accept(Request $request, Order $order): RedirectResponse
     {
         $this->authorize('view', $order);
+        abort_unless($order->isOwnedBy($request->user()), 403);        // customers added to the chat only talk
 
         return $this->run($order, fn () => $this->workflow->acceptDelivery($order, $request->user()), 'Thank you! The order is now completed.');
     }
@@ -43,6 +44,7 @@ class OrderController extends Controller
     public function revision(Request $request, Order $order): RedirectResponse
     {
         $this->authorize('view', $order);
+        abort_unless($order->isOwnedBy($request->user()), 403);
         $data = $request->validate(['reason' => ['required', 'string', 'min:5', 'max:3000']], ['reason.required' => 'Tell us what you would like changed.']);
 
         return $this->run($order, fn () => $this->workflow->requestRevision($order, $request->user(), $data['reason']), 'Revision requested. We will get back to you in the conversation.');

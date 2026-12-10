@@ -50,12 +50,14 @@ class ChatService
 
     public function addMember(Order $order, User $member, User $by): bool
     {
-        if (! $member->isStaff() || ! $member->is_active || $order->chatMembers()->where('user_id', $member->id)->exists()) {
+        // team members, and other customers of the same project (the order's own customer is always in the chat already)
+        $allowed = $member->isStaff() || ($member->isCustomer() && ! $order->isOwnedBy($member));
+        if (! $allowed || ! $member->is_active || $order->chatMembers()->where('user_id', $member->id)->exists()) {
             return false;
         }
         OrderChatMember::create(['order_id' => $order->id, 'user_id' => $member->id, 'added_by' => $by->id]);
         $this->participantCache = [];
-        $this->system($order, $by, $by->id === $member->id ? "{$member->name} joined the conversation" : "{$by->name} added {$member->name} to the conversation");
+        $this->system($order, $by, (int) $by->id === (int) $member->id ? "{$member->name} joined the conversation" : "{$by->name} added {$member->name} to the conversation");
         $this->notifier->memberAdded($order, $member, $by);
 
         return true;
@@ -66,7 +68,7 @@ class ChatService
         $removed = $order->chatMembers()->where('user_id', $member->id)->delete() > 0;
         if ($removed) {
             $this->participantCache = [];
-            $this->system($order, $by, $by->id === $member->id ? "{$member->name} left the conversation" : "{$by->name} removed {$member->name} from the conversation");
+            $this->system($order, $by, (int) $by->id === (int) $member->id ? "{$member->name} left the conversation" : "{$by->name} removed {$member->name} from the conversation");
         }
 
         return $removed;
@@ -247,7 +249,7 @@ class ChatService
             'due' => $order->due_at?->toIso8601String(),
             'status' => $order->status->value,
             'status_label' => $order->status->label(),
-            'can_pay' => $viewer->isCustomer() && $order->isPayable(),
+            'can_pay' => $viewer->isCustomer() && $order->isOwnedBy($viewer) && $order->isPayable(),
             'pay_url' => route('customer.orders.pay', $order),
             'view_url' => $viewer->isTeam() ? $order->adminUrl() . '#invoice' : $order->customerUrl() . '#invoice',
             'pdf_url' => route('portal.orders.invoice', $order),

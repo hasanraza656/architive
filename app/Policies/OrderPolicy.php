@@ -17,7 +17,7 @@ class OrderPolicy
             return true;
         }
         if ($user->isCustomer()) {
-            return (int) $user->id === (int) $order->customer_id && $order->isVisibleToCustomer();
+            return ($order->isOwnedBy($user) || $order->hasChatMember($user)) && $order->isVisibleToCustomer();
         }
         if (! $user->isStaff()) {
             return false;

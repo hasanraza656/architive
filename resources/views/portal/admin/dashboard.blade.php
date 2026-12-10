@@ -82,15 +82,16 @@
         </section>
 
         <section class="pcard" aria-labelledby="unread-h">
-            <div class="pcard__head"><h2 class="pcard__title" id="unread-h"><x-icon name="message" /> Needs your reply</h2></div>
-            @forelse ($unread as $o)
-                <a class="list-row" href="{{ route('admin.orders.show', $o) }}#chat">
+            <div class="pcard__head"><h2 class="pcard__title" id="unread-h"><x-icon name="message" /> Needs your reply @if ($unreadTotal)<span class="pbadge pbadge--amber" style="margin-left:.4rem">{{ $unreadTotal }}</span>@endif</h2>@can('inbox.view')<a class="plink" href="{{ route('admin.inbox', ['state' => 'unread']) }}">Open inbox</a>@endcan</div>
+            @forelse ($unread as $m)
+                @php $o = $m->order; $n = $unreadCounts[$m->order_id] ?? 1; $snip = $m->body ? \Illuminate\Support\Str::limit(preg_replace('/\s+/', ' ', $m->body), 70) : ($m->files->count() ? 'Sent a file' : 'New message'); @endphp
+                <a class="list-row" href="{{ route('admin.orders.show', $o) }}?m={{ $m->id }}#chat">
                     <span class="pavatar">{{ $o->customer->initials }}</span>
-                    <span class="list-row__main"><b>{{ $o->customer->name }}</b><small>{{ $o->number }} · {{ $o->title }}</small></span>
-                    <span class="dot-unread" aria-label="Unread messages">●</span>
+                    <span class="list-row__main"><b>{{ $o->customer->name }}</b><small>{{ $m->user ? $m->user->first_name . ': ' : '' }}{{ $snip }}</small><small>{{ $o->isDirect() ? 'Direct conversation' : $o->number . ' · ' . $o->title }} · <time data-dt="datetime" datetime="{{ $m->created_at->toIso8601String() }}">{{ $m->created_at->format('M j, H:i') }}</time></small></span>
+                    <span class="pbadge pbadge--amber" aria-label="{{ $n }} unread">{{ $n }}</span>
                 </a>
             @empty
-                <div class="empty"><x-icon name="check-circle" /><b>All caught up</b><span>No unread customer messages.</span></div>
+                <div class="empty"><x-icon name="check-circle" /><b>All caught up</b><span>No unread messages.</span></div>
             @endforelse
         </section>
     </div>
