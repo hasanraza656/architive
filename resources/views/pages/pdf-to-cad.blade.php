@@ -62,7 +62,7 @@
         5 => ['q' => 'Do you stamp or seal the converted drawings?', 'a' => 'No. We prepare the drawings for review. Your locally licensed professional signs and seals where the law requires it.'],
         6 => ['q' => 'How do I get a quote?', 'a' => 'Send one drawing through the contact form. We reply with a written scope and quote before any paid work starts.'],
     ],
-    'related' => 'Need the full range? See our <a href="' . pu('services.cad') . '">CAD drafting services</a>, <a href="' . pu('services.floor-plan-drafting') . '">2D floor plan drafting</a>, or read the <a href="' . pu('blog.show', ['slug' => 'pdf-to-dwg-conversion-guide']) . '">PDF to DWG conversion guide</a>.',
+    'related' => 'Need the full range? See our <a href="' . pu('services.cad') . '">CAD drafting services</a>, <a href="' . pu('services.floor-plan-drafting') . '">2D floor plan drafting</a>, read the <a href="' . pu('blog.show', ['slug' => 'pdf-to-dwg-conversion-guide']) . '">PDF to DWG conversion guide</a>, or see <a href="' . pu('blog.show', ['slug' => 'outsource-2d-cad-drafting-guide']) . '">how to outsource 2D CAD drafting and check the result</a>.',
     'ctaTitle' => 'Send One Drawing. <em>Get a Written Quote.</em>',
 ]])
 @endsection
