@@ -31,13 +31,13 @@ return [
             'sitemap'     => [0.8, 'monthly'],
         ],
         'services.index' => [
-            'title'       => 'CAD, BIM and 3D Visualization Services | Architive',
-            'description' => 'Three connected services: architectural visualization, BIM and Revit, and CAD drafting, plus flexible production support for architecture and design firms.',
+            'title'       => 'Architectural Production Services | Architive',
+            'description' => 'Architectural production services for architecture and design firms: CAD drafting, BIM and Revit, and architectural visualization from one team.',
             'sitemap'     => [0.9, 'monthly'],
         ],
         'services.visualization' => [
             'title'       => 'Architectural Visualization and Rendering | Architive',
-            'description' => 'Architectural visualization for design reviews, approvals and marketing, including interior and exterior renderings, 3D floor plans and renovation visuals.',
+            'description' => 'Architectural visualization (visualisation) for reviews, approvals and marketing: interior and exterior renderings, 3D floor plans and renovation visuals.',
             'image'       => 'assets/img/og/viz-bandon.jpg',
             'sitemap'     => [0.9, 'monthly'],
         ],
@@ -84,7 +84,7 @@ return [
         ],
         'services.bim' => [
             'title'       => 'BIM Modeling and Revit Services | Architive',
-            'description' => 'BIM and Revit services for architects and project teams, including CAD to BIM, scan to BIM, Revit families, model updates and documentation.',
+            'description' => 'BIM and Revit services for architects and project teams: BIM drawings, CAD to BIM, scan to BIM, Revit families and model updates.',
             'image'       => 'assets/img/og/bim-scan.jpg',
             'sitemap'     => [0.9, 'monthly'],
         ],
