@@ -62,7 +62,7 @@
         5 => ['q' => 'Can you turn the plan into a 3D floor plan?', 'a' => 'Yes. A clean 2D plan is the best starting point for a 3D floor plan.'],
         6 => ['q' => 'How do I get a quote?', 'a' => 'Send one plan through the contact form. We reply with a written scope and quote before any paid work starts.'],
     ],
-    'related' => 'See also <a href="' . pu('services.cad') . '">CAD drafting services</a> and <a href="' . pu('services.pdf-to-cad') . '">PDF to CAD conversion</a>.',
+    'related' => 'See also <a href="' . pu('services.cad') . '">CAD drafting services</a> and <a href="' . pu('services.pdf-to-cad') . '">PDF to CAD conversion</a>. For the full picture of sending drafting out, read <a href="' . pu('blog.show', ['slug' => 'outsource-2d-cad-drafting-guide']) . '">how to outsource 2D CAD drafting and check the result</a>.',
     'ctaTitle' => 'Send a Sketch or PDF. <em>Get a Plan.</em>',
 ]])
 @endsection
