@@ -35,6 +35,11 @@ return [
     'projects'                             => '/collaborations/',
     'team-details'                         => '/team/',
     'home'                                 => '/',
+    // Old WordPress addresses that Search Console still lists as 404 (12 Dec 2026)
+    'exterior-visualization'               => '/exterior-rendering-services/',
+    'portfolio/both-design'                => '/architectural-visualization-rendering/',
+    'portfolio/interior-design-for-bathroom' => '/interior-rendering-services/',
+    'product/custom-package'               => '/services/',
     'home-designs'                => '/architectural-visualization-rendering/',
     '2d-floor-plans'              => '/cad-drafting-services/',
 
