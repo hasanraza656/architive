@@ -59,9 +59,9 @@
         <div class="pfield">
             <label for="ibxFrom">Show</label>
             <select class="pselect" id="ibxFrom" name="from" data-autosubmit>
+                <option value="all" @selected($f['from'] === 'all')>Everything</option>
                 <option value="customers" @selected($f['from'] === 'customers')>Messages from customers</option>
                 <option value="team" @selected($f['from'] === 'team')>Sent by the team</option>
-                <option value="all" @selected($f['from'] === 'all')>Everything</option>
             </select>
         </div>
         <div class="pfield">

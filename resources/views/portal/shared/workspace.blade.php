@@ -16,8 +16,8 @@
     $notesInSide = $isAdmin || $coCustomer || $order->status !== S::Pending;
     $direct = $order->isDirect();                 // a plain chat with a customer: no offer, progress or details to show
     $attention = ! $direct && ($notesInSide && in_array($order->status, [S::Request, S::Draft, S::Pending, S::Delivered], true)) || $order->status === S::Cancelled;
-    $backUrl = $backUrl ?? ($isAdmin ? ($direct ? route('admin.customers.show', $order->customer_id) : route('admin.orders.index')) : route('customer.dashboard'));
-    $backLabel = $backLabel ?? ($isAdmin ? ($direct ? 'Customer' : 'All orders') : ($direct ? 'Home' : 'My orders'));
+    $backUrl = $backUrl ?? ($isAdmin ? ($direct ? (auth()->user()->can('inbox.view') ? route('admin.inbox') : route('admin.customers.show', $order->customer_id)) : route('admin.orders.index')) : route('customer.dashboard'));
+    $backLabel = $backLabel ?? ($isAdmin ? ($direct ? (auth()->user()->can('inbox.view') ? 'Inbox' : 'Customer') : 'All orders') : ($direct ? 'Home' : 'My orders'));
 @endphp
 
 <div class="ws{{ $direct ? ' ws--direct' : '' }}" data-ws>

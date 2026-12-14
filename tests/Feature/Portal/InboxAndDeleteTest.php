@@ -32,12 +32,12 @@ class InboxAndDeleteTest extends PortalTestCase
         // admin has read nothing yet, but posting a reply moved the read marker in order 1
         $this->actingAs($admin);
 
-        $this->get('/admin/inbox')->assertOk()->assertSee('Unrelated hello')->assertDontSee('Team reply');
+        $this->get('/admin/inbox?from=customers')->assertOk()->assertSee('Unrelated hello')->assertDontSee('Team reply');
         $this->get('/admin/inbox?from=team')->assertOk()->assertSee('Team reply');
-        $this->get('/admin/inbox?state=unread')->assertOk()->assertSee('Unrelated hello')->assertDontSee('Second question');
-        $this->get('/admin/inbox?customer=' . $other->id)->assertOk()->assertSee('Unrelated hello')->assertDontSee('Second question');
-        $this->get('/admin/inbox?order=' . $order->number)->assertOk()->assertSee('Second question')->assertDontSee('Unrelated hello');
-        $this->get('/admin/inbox?q=dusk')->assertOk()->assertSee('Second question')->assertDontSee('Hello, first');
+        $this->get('/admin/inbox?from=customers&state=unread')->assertOk()->assertSee('Unrelated hello')->assertDontSee('Second question');
+        $this->get('/admin/inbox?from=customers&customer=' . $other->id)->assertOk()->assertSee('Unrelated hello')->assertDontSee('Second question');
+        $this->get('/admin/inbox?from=customers&order=' . $order->number)->assertOk()->assertSee('Second question')->assertDontSee('Unrelated hello');
+        $this->get('/admin/inbox?from=customers&q=dusk')->assertOk()->assertSee('Second question')->assertDontSee('Hello, first');
         $this->get('/admin/inbox?date_from=2999-01-01')->assertOk()->assertSee('No messages match');
         $this->get('/admin/inbox?date_from=not-a-date')->assertOk();
         $this->get('/admin/orders/' . $order->number . '?m=' . $first->id)->assertOk();   // jump link target renders

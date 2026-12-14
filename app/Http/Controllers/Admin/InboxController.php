@@ -22,7 +22,7 @@ class InboxController extends Controller
         $f = [
             'state' => in_array($request->query('state'), ['unread', 'read'], true) ? $request->query('state') : 'all',
             'view' => $request->query('view') === 'messages' ? 'messages' : 'rooms',     // rooms = one row per conversation, newest message first
-            'from' => in_array($request->query('from'), ['team', 'all'], true) ? $request->query('from') : 'customers',
+            'from' => in_array($request->query('from'), ['team', 'customers'], true) ? $request->query('from') : 'all',
             'customer' => (int) $request->query('customer'),
             'order' => trim((string) $request->query('order')),
             'q' => trim((string) $request->query('q')),
