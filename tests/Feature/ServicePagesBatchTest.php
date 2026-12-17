@@ -23,6 +23,8 @@ class ServicePagesBatchTest extends TestCase
             'pdf-to-cad' => ['/pdf-to-cad-conversion-services/', 'PDF to CAD Conversion Services | Architive', 'Can you convert a PDF to an editable DWG?', null],
             'floor-plan-drafting' => ['/2d-floor-plan-drafting-services/', '2D Floor Plan Drafting Services | Architive', 'Can you draft a floor plan from a hand sketch?', null],
             'scan-to-bim' => ['/scan-to-bim-services/', 'Scan to BIM Services | Architive', 'What is scan to BIM?', null],
+            'as-built-drawings' => ['/as-built-drawings-services/', 'As-Built Drawing Services | Architive', 'What are as-built drawings?', null],
+            'cad-to-bim' => ['/cad-to-bim-conversion-services/', 'CAD to BIM Conversion Services | Architive', 'What is CAD to BIM conversion?', null],
             'rayon' => ['/rayon-cad-drafting-services/', 'Rayon CAD Drafting Services for Interior Designers | Architive', 'What is Rayon?', null],
         ];
     }

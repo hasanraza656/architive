@@ -1,0 +1,68 @@
+@extends('layouts.app')
+
+@section('content')
+@include('partials.service-detail', ['d' => [
+    'key' => 'abd', 'name' => 'As-Built Drawing Services', 'type' => 'As-built drafting of existing buildings from site measurements',
+    'desc' => config('seo.pages')['services.as-built-drawings']['description'],
+    'schemaItems' => ['As-built floor plans from site measurements', 'Elevations and sections of existing buildings', 'Drawings from sketches, photos and measurement notes', 'Updates of old drawings to match the building', 'Area schedules and room labels'],
+    'eyebrow' => 'As-built drawings',
+    'title' => 'Drawings of the Building <em>as It Stands.</em>',
+    'lead' => 'You measure the building. We draw it up as clean, scaled AutoCAD drawings, so design and permit work can start from what exists and not from old plans that no longer match.',
+    'heroItems' => ['Plans, elevations and sections', 'From sketches and measurement notes', 'Old drawings brought up to date', 'Written quote first'],
+    'image' => ['key' => 'cad/uk-survey-after', 'alt' => 'Scaled AutoCAD plan drawn from a hand-drawn survey'],
+    'cta' => 'Get an as-built quote', 'topic' => 'As-built drawings', 'service' => 'cad',
+    'note' => 'We draw from the measurements and photos you send. We do not visit the site or take the measurements.',
+    'gallery' => null,
+    'cardsEyebrow' => 'What we draw', 'cardsTitle' => 'The Existing Building, <em>Drawn Clearly</em>',
+    'cardsLead' => 'As-built drawings are only useful if the next person can trust them. We draw from your measurements and flag anything that does not add up.',
+    'cards' => [
+        ['icon' => 'pencil-ruler', 'title' => 'Floor plans', 'text' => 'Walls, openings, stairs and fixed elements drawn to scale with dimensions and room labels.'],
+        ['icon' => 'layers', 'title' => 'Elevations and sections', 'text' => 'Exterior elevations and building sections drawn from your measurements and photos.'],
+        ['icon' => 'file-text', 'title' => 'From sketches and notes', 'text' => 'Hand sketches with measurements, marked-up PDFs and photos turned into CAD. See PDF to CAD conversion.'],
+        ['icon' => 'settings', 'title' => 'Old drawings updated', 'text' => 'Existing plans corrected to match what was found on site.'],
+        ['icon' => 'grid', 'title' => 'Area schedules', 'text' => 'Room areas and a simple schedule, if you need one for the permit or the sale.'],
+        ['icon' => 'box', 'title' => 'Ready for the next step', 'text' => 'Drawings prepared as a clean base for design, permit sets or a Revit model. See scan to BIM.'],
+    ],
+    'forTitle' => 'For Anyone Who Needs <em>a True Base Drawing</em>',
+    'forItems' => [
+        ['Architects and designers on renovations', 'who need an accurate base before design starts.'],
+        ['Contractors and builders', 'who measured the site and need clean drawings from the notes.'],
+        ['Property owners and agents', 'who need plans of a building that has none, or only outdated ones.'],
+        ['Studios short on drafting time', 'who can send the measurements and keep designing.'],
+    ],
+    'sendTitle' => 'What to <em>Send</em>',
+    'send' => [
+        'Hand sketches or notes with the measurements',
+        'Photos of the rooms, walls and anything unusual',
+        'Existing drawings or PDFs, even if outdated',
+        'Which floors and elevations you need',
+        'Your layer, text and title block standards, if you have them',
+        'Your deadline and who reviews',
+    ],
+    'sendNote' => 'If a measurement is missing or looks wrong, we list the question before drawing it, not after.',
+    'stepsTitle' => 'Measured in the Field, <em>Drawn Here</em>',
+    'stepsLead' => 'Scope and sheets are agreed first, so nothing surprises you at the end.',
+    'steps' => [
+        ['n' => '01', 'icon' => 'upload', 'title' => 'Send your measurements', 'text' => 'We review the notes and photos and list anything missing.'],
+        ['n' => '02', 'icon' => 'file-text', 'title' => 'Written quote', 'text' => 'Drawings, scale, sheets and delivery date are confirmed in writing before paid work starts.'],
+        ['n' => '03', 'icon' => 'pencil-ruler', 'title' => 'Draw', 'text' => 'The plans, elevations and sections are drawn in AutoCAD to your standards.'],
+        ['n' => '04', 'icon' => 'settings', 'title' => 'Check', 'text' => 'Dimensions are checked against your notes and open questions are sent back to you.'],
+        ['n' => '05', 'icon' => 'download', 'title' => 'Hand over', 'text' => 'You receive DWG and PDF files, with one round of changes included.'],
+    ],
+    'priceTitle' => 'What Decides <em>the Price</em>',
+    'price' => [
+        'As-built drawings are quoted per building or per floor. The main factors are the size of the building, the number of drawings, how complete the measurements are and how much of the old drawing can be reused.',
+        'Send a sample sheet of your notes first. You get one written quote before any paid work starts. See the <a href="' . pu('blog.show', ['slug' => 'outsource-2d-cad-drafting-guide']) . '">guide to outsourcing 2D CAD drafting</a> for what to check before you hand work over.',
+    ],
+    'faqs' => [
+        1 => ['q' => 'What are as-built drawings?', 'a' => 'As-built drawings show a building as it actually stands, based on measurements taken on site. They often differ from the original plans, because buildings get changed over time.'],
+        2 => ['q' => 'Do you measure the building?', 'a' => 'No. You or your surveyor take the measurements and we draw from them. We work from sketches, notes, photos and PDFs.'],
+        3 => ['q' => 'Can you update an old drawing instead of redrawing it?', 'a' => 'Yes, when the old drawing is a usable base. We correct it to match your measurements and tell you what changed.'],
+        4 => ['q' => 'Which files do I receive?', 'a' => 'Editable DWG files and PDF sheets. Tell us your layer and title block standards and we build to them.'],
+        5 => ['q' => 'Can you also make a Revit model?', 'a' => 'Yes. If you have a point cloud, see scan to BIM. If you only have measurements, we can draw in CAD first and discuss BIM after.'],
+        6 => ['q' => 'How do I get a quote?', 'a' => 'Send your notes and a few photos through the contact form. We reply with a written scope and quote before any paid work starts.'],
+    ],
+    'related' => 'See also <a href="' . pu('services.floor-plan-drafting') . '">2D floor plan drafting</a>, <a href="' . pu('services.pdf-to-cad') . '">PDF to CAD conversion</a>, <a href="' . pu('services.scan-to-bim') . '">scan to BIM</a> and <a href="' . pu('services.cad') . '">CAD drafting</a>.',
+    'ctaTitle' => 'Send the Measurements. <em>Get the Drawings.</em>',
+]])
+@endsection

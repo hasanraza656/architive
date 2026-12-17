@@ -30,6 +30,8 @@
                     <li><a href="{{ pu('services.visualization') }}">Architectural Visualization and Rendering</a></li>
                     <li><a href="{{ pu('services.outsource-visualization') }}">Outsource Architectural Visualization</a></li>
                     <li><a href="{{ pu('services.bim') }}">BIM and Revit, Scan to BIM</a></li>
+                    <li><a href="{{ pu('services.as-built-drawings') }}">As-Built Drawings</a></li>
+                    <li><a href="{{ pu('services.cad-to-bim') }}">CAD to BIM Conversion</a></li>
                     <li><a href="{{ pu('services.cad') }}">CAD Drafting and Permit Support</a></li>
                     <li><a href="{{ pu('services.pdf-to-cad') }}">PDF to CAD Conversion</a></li>
                     <li><a href="{{ pu('services.floor-plan-drafting') }}">2D Floor Plan Drafting</a></li>

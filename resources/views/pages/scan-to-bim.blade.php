@@ -62,7 +62,7 @@
         5 => ['q' => 'Can you also produce plans and sections?', 'a' => 'Yes. Plans, sections, elevations and schedules are produced from the model to your sheet standard.'],
         6 => ['q' => 'How do I get a quote?', 'a' => 'Send the point cloud details and a sample area through the contact form. We reply with a written scope and quote before any paid work starts.'],
     ],
-    'related' => 'See also <a href="' . pu('services.bim') . '">BIM and Revit services</a>, <a href="' . pu('services.cad') . '">CAD drafting</a> and <a href="' . pu('blog.show', ['slug' => 'cad-drafting-vs-bim']) . '">CAD drafting vs BIM</a>.',
+    'related' => 'See also <a href="' . pu('services.bim') . '">BIM and Revit services</a>, <a href="' . pu('services.cad-to-bim') . '">CAD to BIM conversion</a>, <a href="' . pu('services.cad') . '">CAD drafting</a> and <a href="' . pu('blog.show', ['slug' => 'cad-drafting-vs-bim']) . '">CAD drafting vs BIM</a>.',
     'ctaTitle' => 'Send the Point Cloud. <em>Get a Model.</em>',
 ]])
 @endsection
