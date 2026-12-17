@@ -163,4 +163,22 @@
         </div>
     </div>
 </section>
+
+@php
+$contactFaqs = [
+    1 => ['q' => 'What happens after I send an enquiry?', 'a' => 'We review your brief and reply in your client area, then send a written scope and quote. You are emailed a link to follow the request. No password is needed.', 'cat' => 'contact'],
+    2 => ['q' => 'Which files can I send?', 'a' => 'You can attach up to 5 files of 10 MB each, such as PDF, DWG, RVT, images or ZIP. For larger files, share a link and we agree a secure transfer method first.', 'cat' => 'contact'],
+    3 => ['q' => 'Can I ask for an NDA before sharing files?', 'a' => 'Yes. Tick the NDA box on the form and we send a mutual NDA before you share detailed files.', 'cat' => 'contact'],
+    4 => ['q' => 'Is the consultation really free?', 'a' => 'Yes. The consultation and the free start are free, with no commitment until you approve the scope.', 'cat' => 'contact'],
+    5 => ['q' => 'Can I try you on one small task first?', 'a' => 'Yes. See the free trial page: one real drafting task of up to 1,000 sq ft.', 'cat' => 'contact'],
+    6 => ['q' => 'I am a homeowner, not a firm. Can I still enquire?', 'a' => 'Yes. Choose Homeowner on the form and tell us what you need. We work with architecture firms, interior design studios, developers, contractors and homeowners.', 'cat' => 'contact'],
+];
+@endphp
+<section class="section section--alt" aria-labelledby="contact-faq">
+    <div class="wrap">
+        <h2 class="display-h display-h--sm" id="contact-faq">Before You <em>Send a Brief</em></h2>
+        @include('partials.faq-list', ['items' => $contactFaqs, 'uid' => 'contactfaq'])
+        <p class="mono-note">More answers are on the <a href="{{ pu('faqs') }}">FAQs</a> page and in <a href="{{ pu('process') }}">how it works</a>.</p>
+    </div>
+</section>
 @endsection
