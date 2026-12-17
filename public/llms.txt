@@ -9,6 +9,11 @@ Architive LLC is a US company (Newark, Delaware) founded in 2017 by Madiha Altaf
 - [Architectural visualization and rendering](https://architive.net/architectural-visualization-rendering/): interior and exterior renderings, 3D floor plans, renovation and option visuals, animations and 360-degree views by scope.
 - [BIM, Revit and scan to BIM](https://architive.net/bim-revit-scan-to-bim/): CAD to BIM, scan to BIM from point clouds, Revit families and models.
 - [CAD drafting services](https://architive.net/cad-drafting-services/): floor plans, elevations and sections, permit-support and construction drawing packages, PDF, sketch and scan to DWG, as-built and redline updates.
+- [PDF to CAD conversion](https://architive.net/pdf-to-cad-conversion-services/): PDF, scan and sketch to editable DWG, with layers, line weights and text rebuilt.
+- [2D floor plan drafting](https://architive.net/2d-floor-plan-drafting-services/): measured and as-built floor plans drawn in CAD.
+- [Scan to BIM](https://architive.net/scan-to-bim-services/): point clouds and scans modelled in Revit.
+- [As-built drawings](https://architive.net/as-built-drawings-services/): plans, elevations and sections drafted from site measurements, sketches and photos.
+- [CAD to BIM conversion](https://architive.net/cad-to-bim-conversion-services/): Revit models built from DWG or PDF drawings.
 - [All services](https://architive.net/services/)
 
 ## About and process
@@ -26,6 +31,7 @@ Architive LLC is a US company (Newark, Delaware) founded in 2017 by Madiha Altaf
 - [Outsourcing architectural production: a guide](https://architive.net/blog/outsourcing-architectural-production-guide/)
 - [Scan to BIM explained](https://architive.net/blog/scan-to-bim-explained/)
 - [CAD drafting versus BIM](https://architive.net/blog/cad-drafting-vs-bim/)
+- [How to outsource 2D CAD drafting and check the result](https://architive.net/blog/outsource-2d-cad-drafting-guide/)
 - [PDF to DWG conversion guide](https://architive.net/blog/pdf-to-dwg-conversion-guide/)
 - [Permit drawing set checklist](https://architive.net/blog/permit-drawing-set-checklist/)
 - [Revit families and why they matter](https://architive.net/blog/revit-families-why-they-matter/)

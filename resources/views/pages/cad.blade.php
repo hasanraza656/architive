@@ -88,7 +88,7 @@
             <div class="col-lg-6" data-reveal>
                 <h3>Which software do you draft in?</h3>
                 <p>Read our guide: <a href="{{ pu('blog.show', ['slug' => 'outsource-2d-cad-drafting-guide']) }}">how to outsource 2D CAD drafting and check the result</a>.</p>
-                <p>More detail: <a href="{{ pu('services.pdf-to-cad') }}">PDF to CAD conversion</a> and <a href="{{ pu('services.floor-plan-drafting') }}">2D floor plan drafting</a>.</p>
+                <p>More detail: <a href="{{ pu('services.pdf-to-cad') }}">PDF to CAD conversion</a> <a href="{{ pu('services.floor-plan-drafting') }}">2D floor plan drafting</a> and <a href="{{ pu('services.as-built-drawings') }}">as-built drawings</a>.</p>
                 <p>AutoCAD for 2D drawings, and Revit when the project is BIM. We can also work in Rayon. See <a href="{{ pu('services.bim') }}">Revit BIM and Scan-to-BIM</a> and <a href="{{ pu('services.rayon') }}">Rayon drafting</a>.</p>
                 <h3>Can you follow our drawing standards?</h3>
                 <p>Yes. Send your template, layer list or a finished sheet and we match it: title block, layers, line weights, text and dimension styles.</p>

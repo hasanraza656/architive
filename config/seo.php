@@ -112,6 +112,18 @@ return [
             'image'       => 'assets/img/og/bim-scan.jpg',
             'sitemap'     => [0.8, 'monthly'],
         ],
+        'services.as-built-drawings' => [
+            'title'       => 'As-Built Drawing Services | Architive',
+            'description' => 'As-built drawings drafted in AutoCAD from your site measurements, sketches and photos: plans, elevations and sections. Written quote before paid work.',
+            'image'       => 'assets/img/og/case-sketch-cad.jpg',
+            'sitemap'     => [0.8, 'monthly'],
+        ],
+        'services.cad-to-bim' => [
+            'title'       => 'CAD to BIM Conversion Services | Architive',
+            'description' => 'CAD to BIM: we build a Revit model from your DWG or PDF plans, sections and elevations, to your template and level of detail. Written quote first.',
+            'image'       => 'assets/img/og/bim-scan.jpg',
+            'sitemap'     => [0.8, 'monthly'],
+        ],
         'permit-revisions' => [
             'title'       => 'Permit Drawing Revisions: Fix City Comments | Architive',
             'description' => 'Upload your drawings and city comment letter, answer a few questions and get an estimated cost before you send your enquiry. Permit revision drafting.',

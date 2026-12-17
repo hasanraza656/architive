@@ -40,6 +40,8 @@ Route::middleware(EnsureTrailingSlash::class)->group(function () {
     Route::get('pdf-to-cad-conversion-services/', [PageController::class, 'pdfToCad'])->name('services.pdf-to-cad');
     Route::get('2d-floor-plan-drafting-services/', [PageController::class, 'floorPlanDrafting'])->name('services.floor-plan-drafting');
     Route::get('scan-to-bim-services/', [PageController::class, 'scanToBim'])->name('services.scan-to-bim');
+    Route::get('as-built-drawings-services/', [PageController::class, 'asBuiltDrawings'])->name('services.as-built-drawings');
+    Route::get('cad-to-bim-conversion-services/', [PageController::class, 'cadToBim'])->name('services.cad-to-bim');
     Route::get('permit-revisions/', [PermitRevisionController::class, 'show'])->name('permit-revisions');
     // Production support is no longer a separate page: keep the old URL alive with a permanent redirect to Services.
     Route::get('architectural-outsourcing/', [PageController::class, 'outsourcing'])->name('services.outsourcing');
