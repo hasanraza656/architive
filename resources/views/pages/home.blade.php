@@ -24,6 +24,9 @@
         <div class="hero__shade" aria-hidden="true"></div>
 
         <div class="hero__content">
+            @if (config('renovation.public'))
+                @include('partials.hero-renovation')
+            @endif
             <h1 class="hero__kicker">Architectural Production Studio</h1>
             <h2 class="hero__title">
                 <span class="line"><span>Your Back-End</span></span>

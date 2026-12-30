@@ -1,27 +1,34 @@
-@extends('layouts.app')
+@extends('layouts.app', ['overlay' => true])
 
 {{-- Renovations service. Texts live here; form choices and upload rules in config/renovation.php; styles in renovations.css (form fields reuse permit.css). --}}
 @push('head')
     <link rel="stylesheet" href="{{ asset_v('assets/css/permit.css') }}">
     <link rel="stylesheet" href="{{ asset_v('assets/css/renovations.css') }}">
-    <link rel="stylesheet" href="{{ asset_v('assets/css/reno-case.css') }}">
 @endpush
 
 @section('content')
 @php
-    $hero = \App\Support\Portfolio::img('viz/kitchen-dining');
-    $spaces = [
-        ['kitchen', 'Kitchens', 'Layouts, cabinet elevations, millwork details and matching 3D visuals.', 'Plan my kitchen', '<path d="M8 40V14h32v26M6 25h36M19 25v15M31 25v15M13 14V7h8v7M30 14V8h9v6"/>'],
-        ['bathroom', 'Bathrooms', 'Fixture planning, dimensioned plans, elevations and 3D visuals.', 'Plan my bathroom', '<path d="M7 25h35l-3 13H12L7 25ZM12 38v5m25-5v5M11 25V11a5 5 0 0 1 10 0v4M17 15h9"/>'],
-        ['pantry', 'Pantries', 'Straightforward storage, shelving and detailed cabinetry layouts.', 'Plan my pantry', '<path d="M10 6h30v38H10zM10 18h30M10 31h30M15 12h19M15 25h19M15 38h19"/>'],
-        ['deck', 'Decks', 'Plans, elevations, stairs, railings and permit-drawing support.', 'Plan my deck', '<path d="M5 26h38M9 26v17M38 26v17M8 26V12h31v14M13 12v14M21 12v14M30 12v14M8 10h31M17 43h13M17 36h13"/>'],
+    // the top slideshow: [case study, short label]
+    $slides = [
+        ['open-plan-residence-renovation', 'Open-plan living', 'open'],
+        ['gabled-facade-exterior-renovation', 'Facade and pavilion', 'facade'],
+        ['rear-extension-kitchen-snug', 'Rear extension', 'rear'],
+        ['bathroom-renovation-layouts', 'Bathroom', 'bath'],
     ];
-    $support = [
-        ['ruler', 'Plan your space', 'Existing and proposed layouts drawn to your measurements, so you can compare options before anything is ordered.', ['Floor plans', 'Layout options']],
-        ['eye', 'See the result', 'Realistic 3D visuals of the agreed layout, with your cabinets, finishes and lighting.', ['3D visuals', 'Finish options']],
-        ['layers', 'Prepare the details', 'The drawings a cabinet maker or contractor needs to price and build the work.', ['Elevations', 'Cabinetry and millwork']],
-        ['file-text', 'Prepare for submission', 'Permit-ready renovation drawing support. The required drawings and any local professional review, engineering or stamps are confirmed in your project scope. Approval is determined by the local authority.', ['Permit-drawing support']],
+    $points = [['ruler', 'Accurate layouts'], ['layers', 'Cabinetry & millwork details'], ['eye', 'Realistic 3D visuals'], ['file-text', 'Permit-drawing support']];
+    $who = [
+        ['Homeowners', 'See your new space before you spend on it.'],
+        ['Contractors', 'Clear drawings to price and build from.'],
+        ['Small companies', 'Your extra drafting and 3D team, when you need one.'],
     ];
+    // order and size of the case study gallery
+    $gallery = [
+        'recreation-lounge-renovation' => 'is-a', 'glazed-side-return-extension' => 'is-b',
+        'open-plan-residence-renovation' => 'is-c', 'bathroom-renovation-layouts' => 'is-c', 'kitchen-living-rear-extension' => 'is-c',
+        'rear-extension-kitchen-snug' => 'is-d', 'gabled-facade-exterior-renovation' => 'is-e',
+    ];
+    $bath = $cases['bathroom-renovation-layouts'];
+    $options = $bath['blocks'][0]['options'];
     $steps = [
         ['Send your information', 'Sketches, measurements, photos or existing drawings. Start with what you have.'],
         ['Receive your quote', 'You see the deliverables, timeline and revision allowance before any work begins.'],
@@ -39,92 +46,71 @@
     'svcDesc' => config('seo.pages')['renovations']['description'],
     'svcItems' => ['Kitchen renovation drawings', 'Bathroom renovation drawings', 'Pantry layouts and cabinetry details', 'Deck plans and elevations', 'Renovation 3D visuals', 'Permit-drawing support']])
 
-{{-- HERO --}}
-<section class="rn-hero">
-    <div class="wrap">
+{{-- HERO: full-screen slideshow --}}
+<section class="rn-hero" data-rn-show aria-roledescription="carousel" aria-label="Renovation concepts">
+    <div class="rn-hero__slides">
+        @foreach ($slides as [$slug, $label, $crop])
+            @php $case = $cases[$slug]; $pic = \App\Support\RenovationCases::img($case, 'hero'); @endphp
+            <div class="rn-slide rn-slide--{{ $crop }}{{ $loop->first ? ' is-on' : '' }}" data-slide>
+                <img src="{{ $pic['src'] }}" srcset="{{ $pic['thumb'] }} {{ $pic['tw'] }}w, {{ $pic['src'] }} {{ $pic['w'] }}w" sizes="100vw" width="{{ $pic['w'] }}" height="{{ $pic['h'] }}"
+                     alt="{{ $case['alt'] }}" @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+            </div>
+        @endforeach
+    </div>
+    <div class="rn-hero__shade" aria-hidden="true"></div>
+
+    <div class="wrap rn-hero__inner">
         @include('partials.breadcrumbs')
-        <div class="rn-hero__grid">
-            <div class="rn-hero__text">
-                <p class="eyebrow" data-reveal>Renovation drawings and visuals</p>
-                <h1 class="rn-hero__title" data-split>Your renovation, <em>clearly planned.</em></h1>
-                <p class="lead-p" data-reveal style="--d:.15s">Turn your sketches, measurements and ideas into accurate layouts, detailed drawings and realistic 3D visuals. AutoCAD and Rayon support for kitchens, bathrooms, extensions, living spaces and decks, for homeowners, developers and small firms in the United States and the United Kingdom.</p>
-                <div class="rn-hero__cta" data-reveal style="--d:.22s">
-                    <a class="btn-ay btn-ay--lg" href="#start" data-reno-start>Start My Renovation <x-icon name="arrow-right" /></a>
-                    <a class="link-arrow" href="#case-studies">View case studies <x-icon name="arrow-down" /></a>
-                </div>
-                <ul class="rn-tags" data-reveal style="--d:.3s"><li>AutoCAD &amp; Rayon</li><li>For homeowners &amp; professionals</li></ul>
-            </div>
-            <div class="rn-hero__visual" data-reveal="right">
-                <figure class="rn-hero__img">
-                    <img src="{{ $hero['src'] }}" srcset="{{ $hero['thumb'] }} {{ $hero['tw'] }}w, {{ $hero['src'] }} {{ $hero['w'] }}w" sizes="(min-width: 992px) 50vw, 92vw" width="{{ $hero['w'] }}" height="{{ $hero['h'] }}"
-                         alt="3D visual of a renovated kitchen with timber and white cabinets and a round dining table" fetchpriority="high" decoding="async">
-                </figure>
-                <div class="rn-plan">
-                    <p class="rn-plan__top">Kitchen renovation <span>Proposed layout</span></p>
-                    <svg viewBox="0 0 420 262" fill="none" role="img" aria-label="Illustrative kitchen floor plan">
-                        <g stroke="currentColor" stroke-width="2">
-                            <path pathLength="1" d="M40 235V30H375V235H290M40 235H135" stroke-width="7"/>
-                            <path pathLength="1" d="M50 40H365V89H50Z"/>
-                            <path pathLength="1" d="M50 40V165H100V89M310 89V165H365V89M105 40V89M160 40V89M220 40V89M280 40V89"/>
-                            <rect class="rn-plan__island" pathLength="1" x="157" y="139" width="126" height="51"/>
-                            <path pathLength="1" d="M157 155H283M199 155V190M241 155V190" stroke-width="1"/>
-                            <rect pathLength="1" x="178" y="51" width="52" height="27" rx="4"/><path pathLength="1" d="M202 51V78"/>
-                            <circle pathLength="1" cx="325" cy="53" r="8"/><circle pathLength="1" cx="350" cy="53" r="8"/><circle pathLength="1" cx="325" cy="75" r="8"/><circle pathLength="1" cx="350" cy="75" r="8"/>
-                            <path pathLength="1" d="M50 118H100M310 118H365"/>
-                            <circle pathLength="1" cx="179" cy="210" r="12"/><circle pathLength="1" cx="220" cy="210" r="12"/><circle pathLength="1" cx="261" cy="210" r="12"/>
-                            <path pathLength="1" d="M40 10H375M40 5V16M375 5V16M397 30V235M392 30H403M392 235H403" stroke-width=".8"/>
-                        </g>
-                    </svg>
-                    <p class="rn-plan__foot"><b>Architive</b> Illustrative only. Do not scale.</p>
-                </div>
-            </div>
+        <div class="rn-hero__text">
+            <p class="eyebrow eyebrow--light" data-reveal>New for 2027 · Renovations</p>
+            <h1 class="rn-hero__title" data-split>Your renovation, <em>clearly planned.</em></h1>
+            <p class="rn-hero__lead" data-reveal style="--d:.15s">Layouts, drawings and 3D visuals for homeowners, contractors and small companies.</p>
+            <a class="btn-ay btn-ay--lg" href="#start" data-reno-start data-reveal style="--d:.22s">Start My Renovation <x-icon name="arrow-right" /></a>
         </div>
-        <ul class="rn-strip" data-reveal>
-            <li>Accurate layouts</li><li>Cabinetry &amp; millwork details</li><li>Realistic 3D visuals</li><li>Permit-drawing support</li>
-        </ul>
+
+        <div class="rn-reel">
+            <ul class="rn-reel__list">
+                @foreach ($slides as [$slug, $label])
+                    @php $thumb = \App\Support\RenovationCases::img($cases[$slug], 'card'); @endphp
+                    <li>
+                        <button type="button" class="rn-reel__btn{{ $loop->first ? ' is-on' : '' }}" data-go="{{ $loop->index }}" aria-label="Show slide {{ $loop->iteration }}: {{ $label }}" @if ($loop->first) aria-current="true" @endif>
+                            <img src="{{ $thumb['thumb'] }}" alt="" width="96" height="64" loading="lazy" decoding="async">
+                            <span>{{ $label }}</span><i aria-hidden="true"></i>
+                        </button>
+                    </li>
+                @endforeach
+            </ul>
+            <p class="rn-reel__note">Renovation concepts
+                <button type="button" class="rn-reel__pause" data-pause aria-pressed="false">Pause</button></p>
+        </div>
     </div>
 </section>
 
-{{-- SPACES --}}
-<section class="section" id="spaces" aria-labelledby="spaces-h">
+{{-- FOUR POINTS --}}
+<div class="rn-points">
+    <ul class="wrap rn-points__list">
+        @foreach ($points as [$icon, $text])
+            <li data-reveal style="--d: {{ $loop->index * .07 }}s"><span><x-icon :name="$icon" /></span>{{ $text }}</li>
+        @endforeach
+    </ul>
+</div>
+
+{{-- WHO WE HELP --}}
+<section class="section rn-who" aria-labelledby="who-h">
     <div class="wrap">
         <div class="section-head">
             <div>
-                <p class="eyebrow" data-reveal>What we plan</p>
-                <h2 class="display-h mb-0" id="spaces-h" data-split>Every space. <em>A considered plan.</em></h2>
+                <p class="eyebrow" data-reveal>Who we help</p>
+                <h2 class="display-h mb-0" id="who-h" data-split>Big ideas, <em>any size of team.</em></h2>
             </div>
-            <p class="lead-p mb-0" data-reveal style="max-width: 40ch">Choose your space and we will open the form with it already selected.</p>
+            <p class="lead-p mb-0" data-reveal style="max-width: 40ch">Kitchens, bathrooms, pantries, decks, extensions and living spaces, in the US and the UK.</p>
         </div>
-        <div class="rn-spaces">
-            @foreach ($spaces as [$key, $name, $text, $cta, $path])
-                <a class="rn-space" href="#start" data-reno-start="{{ $key }}" data-reveal style="--d: {{ $loop->index * .07 }}s">
-                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $path !!}</svg>
+        <ul class="rn-who__list">
+            @foreach ($who as [$name, $text])
+                <li data-reveal style="--d: {{ $loop->index * .08 }}s">
+                    <span aria-hidden="true">0{{ $loop->iteration }}</span>
                     <h3>{{ $name }}</h3>
                     <p>{{ $text }}</p>
-                    <span class="rn-space__cta">{{ $cta }} <x-icon name="arrow-right" /></span>
-                </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- SUPPORT OPTIONS --}}
-<section class="section section--alt" aria-labelledby="support-h">
-    <div class="wrap rn-support">
-        <div class="rn-support__head">
-            <p class="eyebrow" data-reveal>How we can help</p>
-            <h2 class="display-h" id="support-h" data-split>Take only <em>what you need.</em></h2>
-            <p class="lead-p" data-reveal>One layout, a full set of details, or both with 3D visuals. Your scope is agreed before we begin.</p>
-        </div>
-        <ul class="rn-support__list">
-            @foreach ($support as [$icon, $title, $text, $tags])
-                <li data-reveal style="--d: {{ $loop->index * .06 }}s">
-                    <span class="rn-support__ic"><x-icon :name="$icon" /></span>
-                    <div>
-                        <h3>{{ $title }}</h3>
-                        <p>{{ $text }}</p>
-                        <p class="rn-support__tags">@foreach ($tags as $t)<span>{{ $t }}</span>@endforeach</p>
-                    </div>
                 </li>
             @endforeach
         </ul>
@@ -132,32 +118,71 @@
 </section>
 
 {{-- CASE STUDIES --}}
-<section class="section" id="case-studies" aria-labelledby="cases-h">
+<section class="section section--alt" id="case-studies" aria-labelledby="cases-h">
     <div class="wrap">
         <div class="section-head">
             <div>
-                <p class="eyebrow" data-reveal>Case studies</p>
+                <p class="eyebrow" data-reveal>Renovation concepts</p>
                 <h2 class="display-h mb-0" id="cases-h" data-split>From plan <em>to room.</em></h2>
             </div>
-            <p class="lead-p mb-0" data-reveal style="max-width: 44ch">Renovation and extension concepts: plans, before photos, 3D visuals and materials, kept together.</p>
+            <p class="lead-p mb-0" data-reveal style="max-width: 36ch">Open any project to see its plans, visuals and materials.</p>
         </div>
-        <div class="rc-grid rc-grid--lead">
-            @foreach ($cases as $slug => $case)
-                @include('partials.reno-card', ['slug' => $slug, 'case' => $case, 'sizes' => $loop->first ? '(min-width: 992px) 660px, 92vw' : null])
+        <div class="rn-gallery">
+            @foreach ($gallery as $slug => $size)
+                @php $case = $cases[$slug]; $pic = \App\Support\RenovationCases::img($case, 'card'); @endphp
+                <a class="rn-tile {{ $size }}" href="{{ pu('renovations.case', ['slug' => $slug]) }}" data-reveal>
+                    <img src="{{ $pic['thumb'] }}" srcset="{{ $pic['thumb'] }} {{ $pic['tw'] }}w, {{ $pic['src'] }} {{ $pic['w'] }}w" sizes="(min-width: 992px) 640px, 92vw" width="{{ $pic['w'] }}" height="{{ $pic['h'] }}" alt="{{ $case['alt'] }}" loading="lazy" decoding="async">
+                    <span class="rn-tile__body">
+                        <span class="rn-tile__kind">{{ $case['kind'] }}</span>
+                        <strong>{{ $case['title'] }}</strong>
+                        <span class="rn-tile__go">View project <x-icon name="arrow-right" /></span>
+                    </span>
+                </a>
             @endforeach
         </div>
     </div>
 </section>
 
-{{-- SELECTED WORK --}}
-<section class="section section--alt" id="projects" aria-labelledby="projects-h">
+{{-- THREE LAYOUTS, ONE ROOM --}}
+<section class="section section--dark rn-pick" aria-labelledby="pick-h" data-rn-pick>
     <div class="wrap">
         <div class="section-head">
             <div>
-                <p class="eyebrow" data-reveal>Drawings and visuals</p>
+                <p class="eyebrow eyebrow--light" data-reveal>Try it</p>
+                <h2 class="display-h display-h--light mb-0" id="pick-h" data-split>One bathroom, <em>three layouts.</em></h2>
+            </div>
+            <div class="rn-pick__tabs" role="group" aria-label="Choose a layout">
+                @foreach ($options as [$label])
+                    <button type="button" data-tab="{{ $loop->index }}" class="{{ $loop->first ? 'is-on' : '' }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}">{{ $label }}</button>
+                @endforeach
+            </div>
+        </div>
+        @foreach ($options as [$label, $view, $plan])
+            @php $v = \App\Support\RenovationCases::img($bath, $view[0]); $p = \App\Support\RenovationCases::img($bath, $plan[0]); @endphp
+            <div class="rn-pick__pane{{ $loop->first ? ' is-on' : '' }}" data-pane="{{ $loop->index }}">
+                <figure class="rn-pick__view">
+                    <img src="{{ $v['src'] }}" srcset="{{ $v['thumb'] }} {{ $v['tw'] }}w, {{ $v['src'] }} {{ $v['w'] }}w" sizes="(min-width: 992px) 760px, 92vw" width="{{ $v['w'] }}" height="{{ $v['h'] }}" alt="{{ $view[1] }}" loading="lazy" decoding="async">
+                    <figcaption>{{ $label }} · 3D view</figcaption>
+                </figure>
+                <figure class="rn-pick__plan">
+                    <img src="{{ $p['thumb'] }}" width="{{ $p['w'] }}" height="{{ $p['h'] }}" alt="{{ $plan[1] }}" loading="lazy" decoding="async">
+                    <figcaption>{{ $label }} · floor plan</figcaption>
+                </figure>
+            </div>
+        @endforeach
+        <p class="rn-pick__note">A renovation concept. Compare layouts before anything is built.</p>
+    </div>
+</section>
+
+{{-- SELECTED WORK --}}
+<section class="section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow" data-reveal>From our studio</p>
                 <h2 class="display-h mb-0" id="projects-h" data-split>From drawing <em>to finished view.</em></h2>
             </div>
-            <p class="lead-p mb-0" data-reveal style="max-width: 44ch">Residential drawings and visuals from our studio. Client details are left out.</p>
+            <p class="lead-p mb-0" data-reveal style="max-width: 44ch">Residential drawings and visuals. Client details are left out.</p>
         </div>
         <article class="rn-work rn-work--wide" data-reveal>
             <a class="rn-work__media" href="{{ $work['kitchen']['src'] }}" data-lightbox="reno" data-title="Kitchen, drawing and visual" data-alt="Kitchen visual shown beside its plan and cabinet elevation" aria-label="Enlarge: kitchen, drawing and visual">
@@ -392,4 +417,5 @@
 
 @push('scripts')
     <script src="{{ asset_v('assets/js/renovations.js') }}" defer></script>
+    <script src="{{ asset_v('assets/js/renovations-show.js') }}" defer></script>
 @endpush

@@ -43,7 +43,7 @@ class RenovationsTest extends TestCase
     public function test_page_is_hidden_from_search_and_menus_until_launched(): void
     {
         $this->withoutMiddleware(EnsureTrailingSlash::class);
-        $this->get('/renovations/')->assertOk()->assertSee('clearly planned', false)->assertSee('noindex,nofollow', false)->assertSee('Plan my kitchen');
+        $this->get('/renovations/')->assertOk()->assertSee('clearly planned', false)->assertSee('noindex,nofollow', false)->assertSee('Who we help');
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('/renovations/', false);
         $this->get('/robots.txt')->assertSee('/renovations/send', false);
 
