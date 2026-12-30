@@ -49,6 +49,7 @@ return [
             ['label' => 'BIM and Revit',               'route' => 'services.bim',           'icon' => 'box',       'text' => 'CAD to BIM, scan to BIM, families'],
             ['label' => 'CAD Drafting',                'route' => 'services.cad',           'icon' => 'file-text', 'text' => 'Plans, sections, PDF to DWG'],
             ['label' => 'Permit Revisions',            'route' => 'permit-revisions',       'icon' => 'check',     'text' => 'Fix city comments, get an estimate'],
+            ...(env('RENOVATIONS_PUBLIC', false) ? [['label' => 'Renovations', 'route' => 'renovations', 'icon' => 'home', 'text' => 'Kitchens, bathrooms, pantries, decks']] : []),   // see config/renovation.php
         ]],
         ['label' => 'Collaborations', 'route' => 'collaborations.index'],
         ['label' => 'Process',  'route' => 'process'],

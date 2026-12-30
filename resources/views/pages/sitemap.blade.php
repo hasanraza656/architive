@@ -42,6 +42,12 @@
                     <li><a href="{{ pu('services.floorplans') }}">3D Floor Plans</a></li>
                     <li><a href="{{ pu('services.animation') }}">Animation and 360 Views</a></li>
                     <li><a href="{{ pu('permit-revisions') }}">Permit Revisions (estimate and enquiry)</a></li>
+                    @if (config('renovation.public'))
+                        <li><a href="{{ pu('renovations') }}">Renovations</a></li>
+                        @foreach (\App\Support\RenovationCases::all() as $slug => $case)
+                            <li><a href="{{ pu('renovations.case', ['slug' => $slug]) }}">Renovation case study: {{ rtrim($case['title'], '.') }}</a></li>
+                        @endforeach
+                    @endif
                 </ul>
             </div>
             <div class="col-md-6">

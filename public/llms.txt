@@ -14,6 +14,7 @@ Architive LLC is a US company (Newark, Delaware) founded in 2017 by Madiha Altaf
 - [Scan to BIM](https://architive.net/scan-to-bim-services/): point clouds and scans modelled in Revit.
 - [As-built drawings](https://architive.net/as-built-drawings-services/): plans, elevations and sections drafted from site measurements, sketches and photos.
 - [CAD to BIM conversion](https://architive.net/cad-to-bim-conversion-services/): Revit models built from DWG or PDF drawings.
+- [Renovation drawings and 3D visuals](https://architive.net/renovations/): kitchens, bathrooms, extensions, living spaces, exteriors and decks, with seven case studies.
 - [All services](https://architive.net/services/)
 
 ## About and process

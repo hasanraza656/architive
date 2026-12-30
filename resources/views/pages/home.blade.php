@@ -69,6 +69,11 @@
 {{-- ===================== THE THREE CORE SERVICES: expanding panels ===================== --}}
 @include('partials.service-panels', ['core' => $core])
 
+{{-- ===================== RENOVATIONS (shown once the service is public) ===================== --}}
+@if (config('renovation.public'))
+    @include('partials.home-renovations')
+@endif
+
 {{-- ===================== COLLABORATIONS ===================== --}}
 <section class="section section--alt" aria-labelledby="collab-title">
     <div class="wrap">

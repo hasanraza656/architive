@@ -32,7 +32,7 @@ class LeadService
             'bim' => 'bim_revit',
             'scan-bim' => 'scan_to_bim',
             'visualization' => 'architectural_visualization',
-            default => 'other',   // outsourcing, unsure, permit-revisions, nothing chosen
+            default => 'other',   // outsourcing, unsure, permit-revisions, renovations, nothing chosen
         };
     }
 

@@ -45,14 +45,14 @@ class AppServiceProvider extends ServiceProvider
         $labels = [
             'about' => 'Who We Are', 'team' => 'Team', 'services.index' => 'Services',
             'services.visualization' => 'Architectural Visualization', 'services.exterior' => 'Exterior Rendering', 'services.interior' => 'Interior Rendering', 'services.floorplans' => '3D Floor Plans', 'services.animation' => 'Animation and 360 Views', 'services.rayon' => 'Rayon CAD Drafting', 'services.bim' => 'BIM and Revit',
-            'services.cad' => 'CAD Drafting', 'services.pdf-to-cad' => 'PDF to CAD Conversion', 'services.floor-plan-drafting' => '2D Floor Plan Drafting', 'services.scan-to-bim' => 'Scan to BIM', 'services.as-built-drawings' => 'As-Built Drawings', 'services.cad-to-bim' => 'CAD to BIM Conversion', 'permit-revisions' => 'Permit Revisions', 'services.outsourcing' => 'Production Support',
+            'services.cad' => 'CAD Drafting', 'services.pdf-to-cad' => 'PDF to CAD Conversion', 'services.floor-plan-drafting' => '2D Floor Plan Drafting', 'services.scan-to-bim' => 'Scan to BIM', 'services.as-built-drawings' => 'As-Built Drawings', 'services.cad-to-bim' => 'CAD to BIM Conversion', 'permit-revisions' => 'Permit Revisions', 'renovations' => 'Renovations', 'services.outsourcing' => 'Production Support',
             'collaborations.index' => 'Collaborations', 'process' => 'How It Works', 'faqs' => 'FAQs',
             'blog.index' => 'Blog', 'contact' => 'Contact', 'privacy' => 'Privacy Policy', 'terms' => 'Terms of Service', 'sitemap.html' => 'Sitemap',
         ];
 
         $trail = [['label' => 'Home', 'url' => abs_pu('home')]];
 
-        if ((str_starts_with($name, 'services.') && $name !== 'services.index') || $name === 'permit-revisions') {
+        if ((str_starts_with($name, 'services.') && $name !== 'services.index') || in_array($name, ['permit-revisions', 'renovations'], true)) {
             $trail[] = ['label' => 'Services', 'url' => abs_pu('services.index')];
         }
         if ($name === 'collaborations.show' && $collab) {
@@ -73,6 +73,13 @@ class AppServiceProvider extends ServiceProvider
                 }
                 $trail[] = ['label' => $data['post']->title, 'url' => $data['post']->absoluteUrl()];
             }
+
+            return $trail;
+        }
+        if ($name === 'renovations.case' && ! empty($data['case'])) {
+            $trail[] = ['label' => 'Services', 'url' => abs_pu('services.index')];
+            $trail[] = ['label' => 'Renovations', 'url' => abs_pu('renovations')];
+            $trail[] = ['label' => rtrim($data['case']['title'], '.'), 'url' => abs_pu($name, ['slug' => request()->route('slug')])];
 
             return $trail;
         }

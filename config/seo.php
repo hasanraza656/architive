@@ -130,6 +130,12 @@ return [
             'image'       => 'assets/img/og/cad-permit.jpg',
             'sitemap'     => [0.8, 'monthly'],
         ],
+        'renovations' => [
+            'title'       => 'Renovation Drawings and 3D Visuals | Architive',
+            'description' => 'Kitchen, bathroom, pantry and deck renovation drawings: accurate layouts, cabinetry details, 3D visuals and permit-drawing support in AutoCAD and Rayon.',
+            'image'       => 'assets/img/og/renovations.jpg',
+            'sitemap'     => [0.8, 'monthly'],
+        ],
         'services.outsourcing' => [
             'title'       => 'Architectural Production Support for Design Firms | Architive',
             'description' => 'Flexible visualization, Revit and CAD production support for architecture and interior design firms, delivered to your standards and schedule.',

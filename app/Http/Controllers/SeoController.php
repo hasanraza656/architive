@@ -11,7 +11,7 @@ class SeoController extends Controller
     {
         $urls = [];
         foreach (config('seo.pages') as $name => $meta) {
-            if (! isset($meta['sitemap'])) {
+            if (! isset($meta['sitemap']) || ($name === 'renovations' && ! config('renovation.public'))) {   // Renovations joins once it is launched
                 continue;
             }
             $urls[] = [
@@ -32,6 +32,19 @@ class SeoController extends Controller
                 'lastmod'    => $this->lastmod('collaboration'),
                 'images'     => ($m = Portfolio::caseMedia($slug)) ? [['loc' => $m['cover']['src'], 'title' => $m['caption'], 'caption' => $m['alt']]] : [],
             ];
+        }
+
+        if (config('renovation.public')) {
+            foreach (\App\Support\RenovationCases::all() as $slug => $case) {
+                $hero = \App\Support\RenovationCases::img($case, 'hero');
+                $urls[] = [
+                    'loc'        => abs_pu('renovations.case', ['slug' => $slug]),
+                    'priority'   => 0.6,
+                    'changefreq' => 'monthly',
+                    'lastmod'    => $this->lastmod('renovation-case'),
+                    'images'     => [['loc' => $hero['src'], 'title' => rtrim($case['title'], '.'), 'caption' => $case['alt']]],
+                ];
+            }
         }
 
         foreach (\App\Models\BlogCategory::all() as $cat) {
@@ -55,7 +68,7 @@ class SeoController extends Controller
 
     public function robots()
     {
-        $body = "User-agent: *\nAllow: /\nDisallow: /contact/send\nDisallow: /permit-revisions/send\nDisallow: /ads/\nDisallow: /admin\nDisallow: /account\nDisallow: /portal\nDisallow: /pay/\nDisallow: /webhooks\nDisallow: /mcp\n\nSitemap: " . url('sitemap.xml') . "\n";
+        $body = "User-agent: *\nAllow: /\nDisallow: /contact/send\nDisallow: /permit-revisions/send\nDisallow: /renovations/send\nDisallow: /ads/\nDisallow: /admin\nDisallow: /account\nDisallow: /portal\nDisallow: /pay/\nDisallow: /webhooks\nDisallow: /mcp\n\nSitemap: " . url('sitemap.xml') . "\n";
 
         return response($body, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }

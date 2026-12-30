@@ -39,6 +39,7 @@ class ContactEnquiry extends Mailable
     /** Services that only exist as their own page/wizard (not offered in the general forms). */
     public const EXTRA_SERVICES = [
         'permit-revisions' => 'Permit revisions',
+        'renovations' => 'Renovations',
     ];
 
     public static function serviceLabel(?string $key): ?string

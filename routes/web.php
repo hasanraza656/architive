@@ -4,6 +4,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PermitRevisionController;
+use App\Http\Controllers\RenovationController;
 use App\Http\Controllers\SeoController;
 use App\Http\Middleware\EnsureTrailingSlash;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,8 @@ Route::middleware(EnsureTrailingSlash::class)->group(function () {
     Route::get('as-built-drawings-services/', [PageController::class, 'asBuiltDrawings'])->name('services.as-built-drawings');
     Route::get('cad-to-bim-conversion-services/', [PageController::class, 'cadToBim'])->name('services.cad-to-bim');
     Route::get('permit-revisions/', [PermitRevisionController::class, 'show'])->name('permit-revisions');
+    Route::get('renovations/', [RenovationController::class, 'show'])->name('renovations');
+    Route::get('renovations/{slug}/', [RenovationController::class, 'caseStudy'])->where('slug', '[a-z0-9\-]+')->name('renovations.case');
     // Production support is no longer a separate page: keep the old URL alive with a permanent redirect to Services.
     Route::get('architectural-outsourcing/', [PageController::class, 'outsourcing'])->name('services.outsourcing');
 
@@ -73,6 +76,7 @@ Route::middleware(EnsureTrailingSlash::class)->group(function () {
 Route::post('contact/send', [ContactController::class, 'store'])->middleware('throttle:6,1')->name('contact.send');
 Route::post('ads/whatsapp', [\App\Http\Controllers\AdsEventController::class, 'whatsapp'])->middleware('throttle:30,1')->name('ads.whatsapp');
 Route::post('permit-revisions/send', [PermitRevisionController::class, 'store'])->middleware('throttle:permit')->name('permit-revisions.send');
+Route::post('renovations/send', [RenovationController::class, 'store'])->middleware('throttle:renovation')->name('renovations.send');
 
 Route::get('blog/feed.xml', [BlogController::class, 'feed'])->name('blog.feed');
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap.xml');

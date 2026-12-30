@@ -21,11 +21,12 @@ final class PermitFiles
     ];
 
     /** @return string|null a plain message for the visitor, or null when the file is fine */
-    public static function problem(UploadedFile $file): ?string
+    public static function problem(UploadedFile $file, ?array $rules = null): ?string
     {
+        $rules ??= config('permit');                       // the Renovations form passes its own list (config/renovation.php)
         $name = $file->getClientOriginalName();
         $ext = strtolower($file->getClientOriginalExtension());
-        $allowed = config('permit.allowed_extensions');
+        $allowed = $rules['allowed_extensions'];
 
         if (! $file->isValid()) {
             return "“{$name}” could not be uploaded. It may be bigger than the server allows.";
@@ -37,8 +38,8 @@ final class PermitFiles
         if ($size === 0) {
             return "“{$name}” appears to be empty.";
         }
-        if ($size > config('permit.max_file_mb') * 1048576) {
-            return "“{$name}” is over " . config('permit.max_file_mb') . ' MB. Compress it or send it after your enquiry.';
+        if ($size > $rules['max_file_mb'] * 1048576) {
+            return "“{$name}” is over " . $rules['max_file_mb'] . ' MB. Compress it or send it after your enquiry.';
         }
 
         $path = $file->getRealPath();
@@ -76,12 +77,13 @@ final class PermitFiles
     }
 
     /** Largest total request the server accepts, in MB (the smaller of upload_max_filesize x files and post_max_size). */
-    public static function maxPostMb(): float
+    public static function maxPostMb(?array $rules = null): float
     {
+        $max = ($rules ?? config('permit'))['max_files'];
         $post = self::bytes((string) ini_get('post_max_size'));
         $one = self::bytes((string) ini_get('upload_max_filesize'));
 
-        return round(($post > 0 ? min($post, $one * config('permit.max_files')) : $one * config('permit.max_files')) / 1048576, 1);
+        return round(($post > 0 ? min($post, $one * $max) : $one * $max) / 1048576, 1);
     }
 
     private static function bytes(string $v): int

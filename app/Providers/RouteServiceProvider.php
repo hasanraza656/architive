@@ -51,6 +51,8 @@ class RouteServiceProvider extends ServiceProvider
         // Permit Revisions wizard: a few submissions a minute and a modest number per hour for each visitor address
         RateLimiter::for('permit', fn (Request $request) => [Limit::perMinute(5)->by('permit-m:' . $request->ip()), Limit::perHour(25)->by('permit-h:' . $request->ip())]);
 
+        RateLimiter::for('renovation', fn (Request $request) => [Limit::perMinute(6)->by('reno-m:' . $request->ip()), Limit::perHour(30)->by('reno-h:' . $request->ip())]);
+
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });

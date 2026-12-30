@@ -880,5 +880,353 @@
   "h": 981,
   "tw": 800,
   "th": 491
+ },
+ "reno/brick-garden/hero": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/brick-garden/plan-existing": {
+  "w": 900,
+  "h": 1861,
+  "tw": 800,
+  "th": 1654
+ },
+ "reno/brick-garden/plan-proposed": {
+  "w": 900,
+  "h": 1861,
+  "tw": 800,
+  "th": 1654
+ },
+ "reno/brick-garden/elevation": {
+  "w": 900,
+  "h": 961,
+  "tw": 800,
+  "th": 854
+ },
+ "reno/brick-garden/materials": {
+  "w": 900,
+  "h": 450,
+  "tw": 800,
+  "th": 400
+ },
+ "reno/brick-garden/garden-doors": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/connected-living/hero": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/connected-living/plan-existing": {
+  "w": 1050,
+  "h": 1586,
+  "tw": 800,
+  "th": 1208
+ },
+ "reno/connected-living/living": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/connected-living/before-lounge": {
+  "w": 413,
+  "h": 310,
+  "tw": 413,
+  "th": 310
+ },
+ "reno/connected-living/before-doors": {
+  "w": 413,
+  "h": 310,
+  "tw": 413,
+  "th": 310
+ },
+ "reno/connected-living/before-kitchen": {
+  "w": 413,
+  "h": 310,
+  "tw": 413,
+  "th": 310
+ },
+ "reno/connected-living/materials": {
+  "w": 900,
+  "h": 600,
+  "tw": 800,
+  "th": 533
+ },
+ "reno/connected-living/kitchen": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/gabled-facade/hero": {
+  "w": 1447,
+  "h": 1087,
+  "tw": 800,
+  "th": 601
+ },
+ "reno/gabled-facade/plan-existing": {
+  "w": 752,
+  "h": 833,
+  "tw": 752,
+  "th": 833
+ },
+ "reno/gabled-facade/before-pavilion": {
+  "w": 498,
+  "h": 442,
+  "tw": 498,
+  "th": 442
+ },
+ "reno/gabled-facade/layout-3d": {
+  "w": 1600,
+  "h": 1200,
+  "tw": 800,
+  "th": 600
+ },
+ "reno/gabled-facade/before-street": {
+  "w": 1600,
+  "h": 1200,
+  "tw": 800,
+  "th": 600
+ },
+ "reno/gabled-facade/materials": {
+  "w": 900,
+  "h": 600,
+  "tw": 800,
+  "th": 533
+ },
+ "reno/gabled-facade/day-view": {
+  "w": 1569,
+  "h": 1002,
+  "tw": 800,
+  "th": 511
+ },
+ "reno/glazed-rear/hero": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/glazed-rear/plan-proposed": {
+  "w": 999,
+  "h": 1576,
+  "tw": 800,
+  "th": 1262
+ },
+ "reno/glazed-rear/before-side": {
+  "w": 1350,
+  "h": 1800,
+  "tw": 800,
+  "th": 1067
+ },
+ "reno/glazed-rear/before-rear": {
+  "w": 768,
+  "h": 1024,
+  "tw": 768,
+  "th": 1024
+ },
+ "reno/glazed-rear/roof-view": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/glazed-rear/interior-morning": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/glazed-rear/materials": {
+  "w": 900,
+  "h": 450,
+  "tw": 800,
+  "th": 400
+ },
+ "reno/glazed-rear/interior": {
+  "w": 1600,
+  "h": 900,
+  "tw": 800,
+  "th": 450
+ },
+ "reno/open-plan/hero": {
+  "w": 1374,
+  "h": 1145,
+  "tw": 800,
+  "th": 667
+ },
+ "reno/open-plan/kitchen": {
+  "w": 1374,
+  "h": 1145,
+  "tw": 800,
+  "th": 667
+ },
+ "reno/open-plan/plan": {
+  "w": 1600,
+  "h": 1122,
+  "tw": 800,
+  "th": 561
+ },
+ "reno/open-plan/before": {
+  "w": 1600,
+  "h": 1200,
+  "tw": 800,
+  "th": 600
+ },
+ "reno/open-plan/bedroom": {
+  "w": 1374,
+  "h": 1145,
+  "tw": 800,
+  "th": 667
+ },
+ "reno/open-plan/materials": {
+  "w": 900,
+  "h": 450,
+  "tw": 800,
+  "th": 400
+ },
+ "reno/recreation-lounge/hero": {
+  "w": 1205,
+  "h": 1306,
+  "tw": 800,
+  "th": 867
+ },
+ "reno/recreation-lounge/billiards": {
+  "w": 1205,
+  "h": 1306,
+  "tw": 800,
+  "th": 867
+ },
+ "reno/recreation-lounge/plan": {
+  "w": 1600,
+  "h": 1134,
+  "tw": 800,
+  "th": 567
+ },
+ "reno/recreation-lounge/plan-clearances": {
+  "w": 1600,
+  "h": 1134,
+  "tw": 800,
+  "th": 567
+ },
+ "reno/recreation-lounge/fireplace-wall": {
+  "w": 1205,
+  "h": 1306,
+  "tw": 800,
+  "th": 867
+ },
+ "reno/recreation-lounge/materials": {
+  "w": 900,
+  "h": 450,
+  "tw": 800,
+  "th": 400
+ },
+ "reno/stone-bathroom/hero": {
+  "w": 1549,
+  "h": 1015,
+  "tw": 800,
+  "th": 524
+ },
+ "reno/stone-bathroom/option-1": {
+  "w": 1548,
+  "h": 1016,
+  "tw": 800,
+  "th": 525
+ },
+ "reno/stone-bathroom/option-1-plan": {
+  "w": 1251,
+  "h": 873,
+  "tw": 800,
+  "th": 558
+ },
+ "reno/stone-bathroom/option-2": {
+  "w": 1589,
+  "h": 990,
+  "tw": 800,
+  "th": 498
+ },
+ "reno/stone-bathroom/option-2-plan": {
+  "w": 1251,
+  "h": 873,
+  "tw": 800,
+  "th": 558
+ },
+ "reno/stone-bathroom/option-3": {
+  "w": 1548,
+  "h": 1016,
+  "tw": 800,
+  "th": 525
+ },
+ "reno/stone-bathroom/option-3-plan": {
+  "w": 1251,
+  "h": 873,
+  "tw": 800,
+  "th": 558
+ },
+ "reno/stone-bathroom/before": {
+  "w": 496,
+  "h": 372,
+  "tw": 496,
+  "th": 372
+ },
+ "reno/stone-bathroom/materials": {
+  "w": 900,
+  "h": 600,
+  "tw": 800,
+  "th": 533
+ },
+ "reno/stone-bathroom/entrance-view": {
+  "w": 1589,
+  "h": 989,
+  "tw": 800,
+  "th": 498
+ },
+ "reno/brick-garden/card": {
+  "w": 1200,
+  "h": 900,
+  "tw": 640,
+  "th": 480
+ },
+ "reno/connected-living/card": {
+  "w": 1200,
+  "h": 900,
+  "tw": 640,
+  "th": 480
+ },
+ "reno/gabled-facade/card": {
+  "w": 1200,
+  "h": 900,
+  "tw": 640,
+  "th": 480
+ },
+ "reno/glazed-rear/card": {
+  "w": 1200,
+  "h": 900,
+  "tw": 640,
+  "th": 480
+ },
+ "reno/open-plan/card": {
+  "w": 1200,
+  "h": 900,
+  "tw": 640,
+  "th": 480
+ },
+ "reno/recreation-lounge/card": {
+  "w": 1200,
+  "h": 900,
+  "tw": 640,
+  "th": 480
+ },
+ "reno/stone-bathroom/card": {
+  "w": 1200,
+  "h": 900,
+  "tw": 640,
+  "th": 480
  }
 }
