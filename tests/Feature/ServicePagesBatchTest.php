@@ -25,7 +25,7 @@ class ServicePagesBatchTest extends TestCase
             'scan-to-bim' => ['/scan-to-bim-services/', 'Scan to BIM Services | Architive', 'What is scan to BIM?', null],
             'as-built-drawings' => ['/as-built-drawings-services/', 'As-Built Drawing Services | Architive', 'What are as-built drawings?', null],
             'cad-to-bim' => ['/cad-to-bim-conversion-services/', 'CAD to BIM Conversion Services | Architive', 'What is CAD to BIM conversion?', null],
-            'rayon' => ['/rayon-cad-drafting-services/', 'Rayon CAD Drafting Services for Interior Designers | Architive', 'What is Rayon?', null],
+            'rayon' => ['/rayon-cad-drafting-services/', 'Rayon CAD Drafting for Interior Designers | Architive', 'What is Rayon?', null],
         ];
     }
 
