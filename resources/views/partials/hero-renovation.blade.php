@@ -1,4 +1,4 @@
-{{-- Home hero: the slim "New for 2027" renovations card, interior pictures only (client's choice). Shown once the service is public. Styles: assets/css/hero-reno.css --}}
+{{-- Home hero: the "New for 2027" renovations card, interior pictures only (client's choice). Shown once the service is public. Styles: assets/css/hero-reno.css --}}
 @php
     $shots = [];
     foreach (['open-plan-residence-renovation', 'bathroom-renovation-layouts', 'recreation-lounge-renovation'] as $slug) {
@@ -16,8 +16,8 @@
         @endforeach
     </span>
     <span class="hreno__body">
-        <span class="hreno__new">New for 2027</span>
-        <strong class="hreno__title">Explore <em>Renovations</em></strong>
+        <strong class="hreno__new">New for 2027</strong>
+        <span class="hreno__title">Explore Renovations</span>
     </span>
     <span class="hreno__go" aria-hidden="true"><x-icon name="arrow-right" /></span>
 </a>

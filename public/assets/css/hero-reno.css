@@ -1,5 +1,5 @@
 /* Home hero with the renovations card (loaded only when the service is public).
-   The words are a size calmer than before, and the card is a slim one: above the headline on phones and tablets, bottom right on computers. */
+   The words are a size calmer than before, and the card is a prominent one: above the headline on phones and tablets, upper right on computers. */
 
 /* calmer text */
 .hero--home .hero__kicker { font-size: .72rem; margin-bottom: 1rem; }
@@ -15,33 +15,43 @@
 .hero--home .hero__proof .tp__text { font-size: .74rem; }
 
 /* the card */
-.hero--home .hero__content > .hreno { display: flex; align-items: center; gap: .8rem; width: fit-content; max-width: 100%; margin: 0 0 1.3rem; padding: .4rem .5rem .4rem .4rem; border: 1px solid rgba(255, 255, 255, .24); border-radius: 16px; background: rgba(14, 14, 12, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; transition: border-color .35s, translate .5s var(--ease), box-shadow .5s; }
-.hreno:hover, .hreno:focus-visible { color: #fff; border-color: var(--accent); translate: 0 -3px; box-shadow: 0 16px 36px rgba(0, 0, 0, .4); }
-.hreno__shots { position: relative; flex: none; display: block; width: 56px; height: 56px; overflow: hidden; border-radius: 11px; background: #222; }
+.hero--home .hero__content > .hreno { display: flex; align-items: center; gap: 1rem; width: fit-content; max-width: 100%; margin: 0 0 1.5rem; padding: .5rem .8rem .5rem .5rem; border: 1px solid rgba(255, 214, 10, .6); border-radius: 20px; background: rgba(14, 14, 12, .66); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; transition: border-color .35s, translate .5s var(--ease); }
+.hreno::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 1px rgba(255, 214, 10, .5), 0 0 34px rgba(255, 214, 10, .4); opacity: .25; animation: hreno-glow 3.2s ease-in-out infinite; }
+.hreno { position: relative; }
+.hreno:hover, .hreno:focus-visible { color: #fff; border-color: var(--accent); translate: 0 -3px; }
+.hreno__shots { position: relative; flex: none; display: block; width: 76px; height: 76px; overflow: hidden; border-radius: 14px; background: #222; }
 .hreno__shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: hreno-fade 12s infinite; }
 .hreno__shots img:nth-child(1) { object-position: 62% 60%; }
 .hreno__shots img:nth-child(2) { animation-delay: 4s; }
 .hreno__shots img:nth-child(3) { animation-delay: 8s; }
-.hreno__body { display: flex; min-width: 0; flex-direction: column; gap: .22rem; }
-.hreno__new { font: 700 .58rem/1.4 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-.hreno__title { font: 400 1rem/1.25 var(--f-display); }
-.hreno__title em { color: var(--accent); }
-.hreno__go { flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin-left: .2rem; border-radius: 50%; background: var(--accent); color: #141414; font-size: .9rem; transition: transform .35s var(--ease); }
+.hreno__body { display: flex; min-width: 0; flex-direction: column; gap: .45rem; }
+/* the big line: a soft light runs across it */
+.hreno__new { width: fit-content; padding-right: .1em; font: italic 400 1.6rem/1.15 var(--f-display); white-space: nowrap; color: var(--accent); background: linear-gradient(100deg, var(--accent) 40%, #fffbe8 50%, var(--accent) 60%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: hreno-shine 4.5s ease-in-out infinite; }
+.hreno__title { display: flex; align-items: center; gap: .55rem; font: 600 .64rem/1.4 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .9); }
+.hreno__title::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: hreno-dot 2s ease-out infinite; }
+.hreno__go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-left: .2rem; border-radius: 50%; background: var(--accent); color: #141414; font-size: 1rem; transition: transform .35s var(--ease); }
 .hreno:hover .hreno__go { transform: translateX(3px); }
 @keyframes hreno-fade { 0% { opacity: 0; transform: scale(1.12); } 6%, 33% { opacity: 1; } 40%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes hreno-shine { 0%, 30% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
+@keyframes hreno-glow { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+@keyframes hreno-dot { 0% { box-shadow: 0 0 0 0 rgba(255, 214, 10, .7); } 70%, 100% { box-shadow: 0 0 0 8px rgba(255, 214, 10, 0); } }
 
 @media (min-width: 1100px) {
-  /* level with the last line on the left, so the two sides sit on one baseline */
-  .hero--home .hero__content > .hreno { position: absolute; right: var(--edge); bottom: clamp(3.2rem, 7vw, 5.5rem); z-index: 3; margin: 0; padding: .5rem .7rem .5rem .5rem; border-radius: 18px; }
-  .hreno__shots { width: 68px; height: 68px; border-radius: 13px; }
-  .hreno__title { font-size: 1.1rem; }
+  /* upper right, where the eye lands first; positioned against the whole hero picture */
+  .hero--home .hero__content { position: static; }
+  .hero--home .hero__content > .hreno { position: absolute; z-index: 3; top: max(calc(var(--header-h) + 2.4rem), 21%); right: calc(var(--edge) + 1.5vw); margin: 0; padding: .65rem 1rem .65rem .65rem; border-radius: 22px; gap: 1.15rem; }
+  .hreno__shots { width: 92px; height: 92px; border-radius: 16px; }
+  .hreno__new { font-size: 2rem; }
+  .hreno__title { font-size: .7rem; }
 }
 @media (max-width: 575.98px) {
   .hero--home .hero__title { font-size: clamp(1.6rem, 7.4vw, 2rem); }
   .hero--home .hero__lead { font-size: .98rem; }
   .hero--home .hero__kicker { font-size: .66rem; }
-  .hreno__shots { width: 50px; height: 50px; }
-  .hreno__title { font-size: .92rem; }
-  .hreno__go { width: 26px; height: 26px; }
+  .hreno__shots { width: 64px; height: 64px; }
+  .hreno__new { font-size: 1.35rem; }
+  .hreno__title { font-size: .58rem; letter-spacing: .1em; }
+  .hreno__go { width: 28px; height: 28px; }
+  .hero--home .hero__content > .hreno { gap: .75rem; padding-right: .6rem; }
 }
-@media (prefers-reduced-motion: reduce) { .hreno__shots img { animation: none; } .hreno__shots img:first-child { opacity: 1; } .hero--home .hero__content > .hreno, .hreno__go { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hreno__shots img, .hreno__new, .hreno::after, .hreno__title::before { animation: none; } .hreno__shots img:first-child { opacity: 1; } .hero--home .hero__content > .hreno, .hreno__go { transition: none; } }
